@@ -496,7 +496,7 @@ function renderHelp(){
  $('helpSteps').replaceChildren(...helpSteps.map(s=>{const d=node('div','','tip');d.append(node('h3',s[lang==='va'?0:1]),node('p',s[lang==='va'?2:3]));return d}));
  $('tryHelp').textContent=bi('Prova l’exemple de lectura del pati','Probar el ejemplo de lectura del patio');
 }
-function remember(){drafts[lang]={course:$('course').value,mode:$('mode').value,theme:$('theme').value,title:$('title').value,source:$('source').value,exampleValues,results:results.slice(),pendingResponses:{...pendingResponses},step}}
+function remember(){drafts[lang]={course:$('course').value,mode:$('mode').value,theme:$('theme').value,title:$('title').value,source:$('source').value,exampleValues,results:results.slice(),pendingResponses:{...pendingResponses},step,teacher:{area:$('obsArea').value,level:$('obsLevel').value,evidence:$('obsEvidence').value,output:$('obsText').value}}}
 function renderLanguage(){
  document.documentElement.lang=lang==='va'?'ca-valencia':'es';
  $('nav').setAttribute('aria-label',bi('Seccions','Secciones'));$('languages').setAttribute('aria-label',bi('Idioma','Idioma'));
@@ -509,8 +509,10 @@ function renderLanguage(){
  options('printWhich',[['both',t('both')],['common',t('common')],['adapted',t('adapted')]]);
  $('supportList').replaceChildren(...dua.map(row=>{const d=node('div','','chip-section'),c=node('div','','chips');for(const r of supports.filter(s=>s[1]===row[0]))c.append(labelCheck(r[0],r[indexLang()+1],defaults.has(r[0])));d.append(node('span',row[indexLang()]),c);return d}));
  $('responseList').replaceChildren(...['written','choose','oral'].map(k=>labelCheck(k,t(k),responseDefaults.has(k))));
- $('obsEvidence').value='';$('obsText').value='';$('copyObs').disabled=true;setStatus('obsStatus','');
- renderTeacher();renderHelp();
+ renderTeacher();const teacher=draft?.teacher;
+ $('obsArea').value=teacher?.area??$('obsArea').options[0].value;$('obsLevel').value=teacher?.level??'auto';
+ $('obsEvidence').value=teacher?.evidence??'';$('obsText').value=teacher?.output??'';
+ $('copyObs').disabled=!$('obsText').value;setStatus('obsStatus','');renderHelp();
  if(draft){$('title').value=draft.title;$('source').value=draft.source;if(build()){results=draft.results||[];pendingResponses=draft.pendingResponses||{};step=Math.min(draft.step||0,activity.items.length)}else{const ev=exampleValues;makeExample();exampleValues=ev;$('title').value=draft.title;$('source').value=draft.source;refreshDirty();if(view==='practice'){view='prepare';$('contentSettings').open=true}}}
  else makeExample();
  switchView(view);
