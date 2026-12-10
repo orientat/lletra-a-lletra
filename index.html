@@ -27,21 +27,27 @@ button{color:#68163f;background:var(--soft);border:1px solid #c786ab;padding:8px
 
 .settings{margin:.65rem 0;border:1px solid var(--line);border-radius:14px;padding:.7rem;background:#fff}.settings>summary{cursor:pointer;font-weight:750;color:#701243;padding:.25rem}.settings[open]>summary{margin-bottom:.55rem}.settings fieldset{margin-block:.65rem}.support-count{font-size:.84em;font-weight:600;background:#fbe2ef;border-radius:20px;padding:2px 8px;white-space:nowrap}.builder-shortcuts,.sheet-actions{margin-top:.7rem}.sheet-actions{margin-bottom:.7rem}.sheet-actions .actions{margin-block:4px}.preview-stale #sheets{opacity:.64}.status:empty{display:none}#printPending{display:none}#voiceNotice{margin:0 0 1rem}#voiceNotice p{margin:.1rem 0 .45rem}#themeField[hidden]{display:none}
 @media print{#help,#voiceNotice{display:none!important}.preview-stale #sheets{display:none!important}.preview-stale #printPending{display:block;color:black}}
+
+.return-bar{margin:-.45rem 0 .75rem}.return-bar[hidden]{display:none}
+.return-bar button{min-height:44px;background:#fff0f8;color:#701243;border-color:#cc7da6;display:inline-flex;align-items:center;gap:.45rem}
+.return-bar button:hover{background:#f8dcec}
+@media(max-width:760px){.return-bar{position:sticky;top:0;z-index:2;padding:5px 0;background:#fdf6fa;margin:0 0 .55rem}}
 </style></head>
 <body>
 <a class="skip" href="#main" data-t="skip"></a>
 <header><div class="wrap hero"><div><p class="eyebrow" data-t="brand"></p><h1 class="app-title"><img class="brand-icon" src="favicon.svg?v=1" width="64" height="64" alt=""><span>Lletra a lletra</span></h1><p class="hero-copy" data-t="tag"></p></div>
 <div class="language" id="languages" role="group"><button type="button" lang="ca-valencia" data-lang="va">Valencià</button><button type="button" lang="es" data-lang="es">Castellano</button></div></div></header>
-<main id="main" class="wrap">
+<main id="main" tabindex="-1" class="wrap">
 <nav class="nav launch-nav" id="nav" aria-label="Seccions">
 <button type="button" class="launch-card" data-view="prepare"><span class="launch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7m-7 4h7m-7 4H13"/></svg></span><span class="launch-copy"><strong data-t="prepare"></strong><small data-t="navPrepare"></small></span></button>
 <button type="button" class="launch-card" data-view="practice"><span class="launch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 18 2.1-5.3L16 4.8a2.1 2.1 0 0 1 3 3l-8 7.9L6 18Zm8.5-11.7 3 3M5 21h14"/></svg></span><span class="launch-copy"><strong data-t="practice"></strong><small data-t="navPractice"></small></span></button>
 <button type="button" class="launch-card" data-view="teacher"><span class="launch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9m0 0 9-5 9 5-9 5-9-5Zm4 2.4v5c3 2.6 7 2.6 10 0v-5M21 9v6"/></svg></span><span class="launch-copy"><strong data-t="teacher"></strong><small data-t="navTeacher"></small></span></button>
 <button type="button" class="launch-card" data-view="help"><span class="launch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.2a2.3 2.3 0 1 1 3.2 2.1c-.7.4-1 1.1-1 1.7m0 2.8h.01"/></svg></span><span class="launch-copy"><strong data-t="help"></strong><small data-t="navHelp"></small></span></button>
 </nav>
+<div id="returnBar" class="return-bar noprint" hidden><button type="button" id="appBack"><span aria-hidden="true">←</span> <span data-t="appBack"></span></button></div>
 <div id="prepare">
 <div class="layout">
-<section class="panel" aria-labelledby="createTitle"><span class="stamp" data-t="step1"></span><h2 id="createTitle" data-t="create"></h2>
+<section class="panel" aria-labelledby="createTitle"><span class="stamp" data-t="step1"></span><h2 tabindex="-1" id="createTitle" data-t="create"></h2>
 <p class="muted" data-t="createLead"></p>
 <form id="builder">
 <div class="fields"><label><span data-t="course"></span><select id="course"></select></label><label><span data-t="activity"></span><select id="mode"></select></label></div>
@@ -68,7 +74,7 @@ button{color:#68163f;background:var(--soft);border:1px solid #c786ab;padding:8px
 <p id="practiceIntro" class="muted"></p><div id="voiceNotice" class="tip" hidden><p id="voiceNoticeText"></p><details><summary data-t="voiceHelp"></summary><p data-t="voiceHelpLead"></p></details></div><div id="practiceCanvas" class="practice"></div>
 </section>
 <section id="teacher" class="panel" hidden aria-labelledby="teacherTitle">
-<span class="stamp" data-t="teacher"></span><h2 id="teacherTitle" data-t="teacherTitle"></h2><p class="muted" data-t="teacherLead"></p>
+<span class="stamp" data-t="teacher"></span><h2 tabindex="-1" id="teacherTitle" data-t="teacherTitle"></h2><p class="muted" data-t="teacherLead"></p>
 <div class="dua-cards" id="duaCards"></div>
 <div class="layout teacher-layout"><div><h3 data-t="guidance"></h3><div id="guidance"></div></div>
 <div><h3 data-t="observation"></h3><p class="muted" data-t="observationLead"></p><div class="fields"><label><span data-t="area"></span><select id="obsArea"></select></label><label><span data-t="progress"></span><select id="obsLevel"></select></label></div>
@@ -76,7 +82,7 @@ button{color:#68163f;background:var(--soft);border:1px solid #c786ab;padding:8px
 <div class="actions"><button id="makeObs" type="button" class="primary" data-t="makeObs"></button><button id="copyObs" type="button" data-t="copy" disabled></button></div>
 <label for="obsText" data-t="observation"></label><textarea id="obsText" rows="7" readonly></textarea><p id="obsStatus" class="status" role="status"></p></div></div>
 </section>
-<section id="help" class="panel" hidden><span class="stamp" data-t="help"></span><h2 data-t="helpTitle"></h2><p data-t="helpLead"></p><div id="helpSteps"></div><div class="actions"><button type="button" class="primary" id="tryHelp"></button></div></section>
+<section id="help" class="panel" hidden><span class="stamp" data-t="help"></span><h2 tabindex="-1" id="helpTitle" data-t="helpTitle"></h2><p data-t="helpLead"></p><div id="helpSteps"></div><div class="actions"><button type="button" class="primary" id="tryHelp"></button></div></section>
 </main>
 <footer class="wrap"><p data-t="privacy"></p><p data-t="limits"></p><p class="footer-signature">MCR® · <span data-t="signatureRole">Orientació educativa</span></p></footer>
 <script>
@@ -84,7 +90,7 @@ button{color:#68163f;background:var(--soft);border:1px solid #c786ab;padding:8px
 const ui={va:{},es:{}};
 const bilingual=(k,va,es)=>{ui.va[k]=va;ui.es[k]=es};
 [
-['navPrepare','Crea, adapta i imprimix','Crea, adapta e imprime'],['navPractice','Fes l’activitat en pantalla','Haz la actividad en pantalla'],['navTeacher','Orientacions i observacions','Orientaciones y observaciones'],['navHelp','Comença amb un exemple','Empieza con un ejemplo'],['replaceExample','Substituïx el contingut per l’exemple','Sustituye el contenido por el ejemplo'],['selectResponse','Si no marques cap opció, es manté la resposta per escrit.','Si no marcas ninguna opción, se mantiene la respuesta escrita.'],['jumpResult','Ves a la fitxa','Ir a la ficha'],['editContent','Edita el contingut','Editar el contenido'],['readyExample','Exemple actualitzat. Ja el pots practicar o imprimir.','Ejemplo actualizado. Ya puedes practicarlo o imprimirlo.'],['pendingEdit','Tens canvis sense aplicar. Revisa el contingut i prem «Actualitza la fitxa».','Hay cambios pendientes. Revisa el contenido y pulsa «Actualizar la ficha».'],['manualReview','La resposta pot estar expressada d’una altra manera. Compara-la amb el model o revisa-la amb el docent.','La respuesta puede expresarse de otra manera. Compárala con el modelo o revísala con el docente.'],['voiceHelp','Què faig si no se sent?','¿Qué hago si no suena?'],['voiceHelpLead','Comprova el volum i les veus de síntesi disponibles al dispositiu. Tria una veu local de la llengua de l’activitat. Si no n’hi ha, el docent pot llegir des del botó «Mostra el text al docent», sense ensenyar-lo a l’alumnat.','Comprueba el volumen y las voces de síntesis disponibles en el dispositivo. Elige una voz local del idioma de la actividad. Si no hay ninguna, el docente puede leer desde «Mostrar el texto al docente», sin enseñárselo al alumnado.'],['voiceNoticeRead','No s’ha detectat cap veu local compatible. Pots llegir el text en pantalla o demanar al docent que el llija.','No se ha detectado una voz local compatible. Puedes leer el texto en pantalla o pedir al docente que lo lea.'],['voiceNoticeDict','No s’ha detectat cap veu local compatible per al dictat. El docent pot llegir el text sense mostrar-lo a l’alumnat.','No se ha detectado una voz local compatible para el dictado. El docente puede leer el texto sin mostrarlo al alumnado.'],['dictTheme','Text del dictat','Texto del dictado'],['signatureRole','Orientació educativa','Orientación educativa'],['audioLoading','Preparant la veu…','Preparando la voz…'],['audioPlaying','Reproduint el text…','Reproduciendo el texto…'],['skip','Ves al contingut','Ir al contenido'],['brand','Una eina d’Orienta’t','Una herramienta de Orienta’t'],['tag','Llegir, escriure i participar amb una mateixa activitat i els suports que cadascú necessita.','Leer, escribir y participar con una misma actividad y los apoyos que cada cual necesita.'],
+['navPrepare','Crea, adapta i imprimix','Crea, adapta e imprime'],['navPractice','Fes l’activitat en pantalla','Haz la actividad en pantalla'],['navTeacher','Orientacions i observacions','Orientaciones y observaciones'],['navHelp','Comença amb un exemple','Empieza con un ejemplo'],['appBack','Torna','Volver'],['replaceExample','Substituïx el contingut per l’exemple','Sustituye el contenido por el ejemplo'],['selectResponse','Si no marques cap opció, es manté la resposta per escrit.','Si no marcas ninguna opción, se mantiene la respuesta escrita.'],['jumpResult','Ves a la fitxa','Ir a la ficha'],['editContent','Edita el contingut','Editar el contenido'],['readyExample','Exemple actualitzat. Ja el pots practicar o imprimir.','Ejemplo actualizado. Ya puedes practicarlo o imprimirlo.'],['pendingEdit','Tens canvis sense aplicar. Revisa el contingut i prem «Actualitza la fitxa».','Hay cambios pendientes. Revisa el contenido y pulsa «Actualizar la ficha».'],['manualReview','La resposta pot estar expressada d’una altra manera. Compara-la amb el model o revisa-la amb el docent.','La respuesta puede expresarse de otra manera. Compárala con el modelo o revísala con el docente.'],['voiceHelp','Què faig si no se sent?','¿Qué hago si no suena?'],['voiceHelpLead','Comprova el volum i les veus de síntesi disponibles al dispositiu. Tria una veu local de la llengua de l’activitat. Si no n’hi ha, el docent pot llegir des del botó «Mostra el text al docent», sense ensenyar-lo a l’alumnat.','Comprueba el volumen y las voces de síntesis disponibles en el dispositivo. Elige una voz local del idioma de la actividad. Si no hay ninguna, el docente puede leer desde «Mostrar el texto al docente», sin enseñárselo al alumnado.'],['voiceNoticeRead','No s’ha detectat cap veu local compatible. Pots llegir el text en pantalla o demanar al docent que el llija.','No se ha detectado una voz local compatible. Puedes leer el texto en pantalla o pedir al docente que lo lea.'],['voiceNoticeDict','No s’ha detectat cap veu local compatible per al dictat. El docent pot llegir el text sense mostrar-lo a l’alumnat.','No se ha detectado una voz local compatible para el dictado. El docente puede leer el texto sin mostrarlo al alumnado.'],['dictTheme','Text del dictat','Texto del dictado'],['signatureRole','Orientació educativa','Orientación educativa'],['audioLoading','Preparant la veu…','Preparando la voz…'],['audioPlaying','Reproduint el text…','Reproduciendo el texto…'],['skip','Ves al contingut','Ir al contenido'],['brand','Una eina d’Orienta’t','Una herramienta de Orienta’t'],['tag','Llegir, escriure i participar amb una mateixa activitat i els suports que cadascú necessita.','Leer, escribir y participar con una misma actividad y los apoyos que cada cual necesita.'],
 ['prepare','Prepara fitxes','Prepara fichas'],['practice','Practica','Practica'],['teacher','Racó docent','Rincón docente'],['help','Què és i com s’utilitza','Qué es y cómo se usa'],
 ['step1','1 · Prepara','1 · Prepara'],['step2','2 · Revisa i adapta','2 · Revisa y adapta'],['step3','3 · Practica','3 · Practica'],
 ['create','Crea una activitat','Crea una actividad'],['createLead','Tria un exemple del banc o posa el teu propi contingut.','Elige un ejemplo del banco o escribe tu propio contenido.'],
@@ -214,7 +220,7 @@ const helpSteps=[
 </script><script>
 'use strict';
 const $=id=>document.getElementById(id);
-let lang='va', view='prepare', activity=null, sheetView='common', step=0, results=[], projection=false, audioToken=0;
+let lang='va', view='prepare', activity=null, sheetView='common', step=0, results=[], pendingResponses={}, projection=false, audioToken=0;
 const drafts={}, indexLang=()=>lang==='va'?1:2, t=k=>ui[lang][k]??k, bi=(a,b)=>lang==='va'?a:b;
 const node=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n};
 const button=(text,action,cls='')=>{const b=node('button',text,cls);b.type='button';b.onclick=action;return b};
@@ -282,7 +288,7 @@ function readyToUse(){
 }
 function goPractice(projecting=false){
  if(!readyToUse())return;
- projection=projecting;switchView('practice');$('practiceTitle').focus();
+ navigate('practice',projecting);
 }
 function rotate(a,n){if(a.length<2)return a;const p=(n+1)%a.length;return a.slice(p).concat(a.slice(0,p))}
 function readInput(mode,s){
@@ -357,7 +363,40 @@ function switchView(name){
  view=name;for(const k of ['prepare','practice','teacher','help'])$(k).hidden=k!==name;
  document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.view===name)));
  if(name==='practice')renderPractice();else $('voiceNotice').hidden=true;
+ if ($('returnBar')) $('returnBar').hidden=(navPosition===0&&name==='prepare');
 }
+const routeViews={prepare:'createTitle',practice:'practiceTitle',teacher:'teacherTitle',help:'helpTitle'};
+const routeKey='lletra-a-lletra';
+function validRoute(s){return !!(s&&s.app===routeKey&&Object.hasOwn(routeViews,s.view)&&Number.isSafeInteger(s.pos)&&s.pos>=0)}
+const initialRoute=validRoute(history.state)?history.state:{app:routeKey,view:'prepare',projection:false,pos:0};
+let navPosition=initialRoute.pos;
+function routeState(next,projecting,pos){return {app:routeKey,view:next,projection:projecting,pos};}
+function focusRoute(){
+ const heading=$(routeViews[view]);if(heading){heading.focus({preventScroll:true});heading.scrollIntoView({block:'nearest'});}
+}
+function applyRoute(s,focus=true){
+ navPosition=s.pos;projection=s.view==='practice'&&s.projection;
+ switchView(s.view);if(focus)focusRoute();
+}
+function navigate(next,projecting=false){
+ if(next===view&&projection===projecting){focusRoute();return}
+ const route=routeState(next,projecting,navPosition+1);
+ history.pushState(route,'');applyRoute(route);
+}
+function exitProjection(){
+ projection=false;
+ history.replaceState(routeState('practice',false,navPosition),'');
+ renderPractice();focusRoute();
+}
+$('appBack').onclick=()=>{
+ if(navPosition>0){history.back();return}
+ const route=routeState('prepare',false,0);history.replaceState(route,'');applyRoute(route);
+};
+window.addEventListener('popstate',e=>{
+ const route=validRoute(e.state)?e.state:routeState('prepare',false,0);
+ applyRoute(route);
+});
+document.querySelector('.skip').onclick=e=>{e.preventDefault();$('main').focus();};
 let audioStatus=null, audioTimer=null;
 function stopAudio(){audioToken++;clearTimeout(audioTimer);if(audioStatus)audioStatus.textContent='';audioStatus=null;if('speechSynthesis' in window)speechSynthesis.cancel()}
 function localVoice(){
@@ -388,7 +427,7 @@ function refreshVoiceNotice(){
 }
 speechSynthesisSafe();
 function speechSynthesisSafe(){if('speechSynthesis' in window)window.speechSynthesis.addEventListener?.('voiceschanged',refreshVoiceNotice)}
-function resetPractice(){step=0;results=[];stopAudio();if(view==='practice')renderPractice();}
+function resetPractice(){step=0;results=[];pendingResponses={};stopAudio();if(view==='practice')renderPractice();}
 function responseLabel(k){return t({written:'written',choose:'choose',oral:'oral'}[k])}
 function renderPractice(){
  const target=$('practiceCanvas');target.replaceChildren();if(!activity)return;refreshVoiceNotice();
@@ -396,7 +435,7 @@ function renderPractice(){
  $('practiceIntro').textContent=t('practiceLead');target.className='practice '+sheetClass(use).replace(/^sheet/,'')+(projection?' present':'');
  if(done){const assessed=results.filter(x=>x.ok!==null),good=assessed.filter(x=>x.ok).length;target.append(node('h3',t('done')),node('p',t('doneCorrect')+': '+good+' / '+assessed.length+'.'),node('p',t('doneOpen')+': '+(results.length-assessed.length)+'.'));return}
  const progress=node('p',bi('Ítem','Ítem')+' '+(step+1)+' / '+a.items.length,'progress');progress.tabIndex=-1;target.append(progress);
- if(projection)target.append(button(t('exitProjection'),()=>{projection=false;renderPractice()}));
+ if(projection)target.append(button(t('exitProjection'),()=>exitProjection()));
  if(use.has('steps'))target.append(node('p',t('guidePrompt'),'muted'));
  const audioMsg=node('p','','status muted audio-status');audioMsg.setAttribute('role','status');
  if(a.passages){
@@ -411,7 +450,7 @@ function renderPractice(){
  const open=item.answer==='',available=adapted?[...a.response]:['written'];
  if(!item.options.length){const q=available.indexOf('choose');if(q>=0)available.splice(q,1)}
  if(!available.length)available.push('written');
- let method=available[0];const saved=results[step];if(saved&&available.includes(saved.method))method=saved.method;
+ let method=available[0];const saved=results[step],draft=pendingResponses[step]||{};if(available.includes(saved?.method||draft.method))method=saved?.method||draft.method;
  const audio=node('div','','actions');
  if(item.speech)audio.append(button(t('listen'),()=>listen(item.speech,audioMsg)));
  if(a.mode==='dict'){const text=node('p',item.answer,'sourceBlock');text.hidden=true;audio.append(button(t('showTeacher'),e=>{text.hidden=!text.hidden;e.currentTarget.textContent=t(text.hidden?'showTeacher':'hide')}));form.append(audio,text);}
@@ -420,23 +459,23 @@ function renderPractice(){
  if(adapted&&a.response.includes('choose')&&!item.options.length)form.append(node('p',t('noOptions'),'muted'));
  const controls=node('div'),responseArea=node('div');const feedback=node('p','','status hidden-feedback');feedback.setAttribute('role','status');
  if(available.length>1){const f=node('fieldset');f.append(node('legend',t('responseMode')));const ch=node('div','','chips');
-  for(const k of available){const l=node('label'),r=node('input');r.type='radio';r.name='method';r.value=k;r.checked=method===k;r.onchange=()=>{method=k;renderResponse()};l.append(r,node('span',responseLabel(k)));ch.append(l)}
+  for(const k of available){const l=node('label'),r=node('input');r.type='radio';r.name='method';r.value=k;r.checked=method===k;r.onchange=()=>{method=k;draft.method=k;pendingResponses[step]=draft;renderResponse()};l.append(r,node('span',responseLabel(k)));ch.append(l)}
   f.append(ch);controls.append(f);}
  const row=node('div','','actions'),verify=node('button',t(method==='oral'?'submitOral':'check'),'primary');verify.type='submit';const next=button(t('next'),()=>{step++;stopAudio();renderPractice();($('practiceCanvas').querySelector('.progress')||$('practiceTitle')).focus()});next.disabled=!saved;
  if(step>0)row.append(button(t('prev'),()=>{step--;stopAudio();renderPractice()}));row.append(verify,next);
  let input, selected;
  function renderResponse(){
-  responseArea.replaceChildren();selected='';input=null;verify.textContent=t(method==='oral'?'submitOral':'check');verify.disabled=!!saved;
+  responseArea.replaceChildren();selected=draft.choose||'';input=null;verify.textContent=t(method==='oral'?'submitOral':'check');verify.disabled=!!saved;
   if(method==='oral'){responseArea.append(node('p',t('oralReview'),'muted'));return}
-  if(method==='choose'){const fs=node('fieldset');fs.append(node('legend',t('choose')));const group=node('div','','chips');for(const op of item.options){const l=node('label'),r=node('input');r.type='radio';r.name='answer';r.value=op;r.disabled=!!saved;r.checked=!!saved&&saved.got===op;r.onchange=()=>selected=op;l.append(r,node('span',op));group.append(l)}fs.append(group);responseArea.append(fs);return}
-  const l=node('label',t('write'));input=node(open?'textarea':'input');if(!open)input.type='text';input.id='practiceAnswer';l.htmlFor=input.id;input.autocomplete='off';input.spellcheck=false;input.maxLength=1000;input.setAttribute('autocapitalize','off');input.value=saved?.got||'';input.readOnly=!!saved;responseArea.append(l,input);
+  if(method==='choose'){const fs=node('fieldset');fs.append(node('legend',t('choose')));const group=node('div','','chips');for(const op of item.options){const l=node('label'),r=node('input');r.type='radio';r.name='answer';r.value=op;r.disabled=!!saved;r.checked=saved?saved.got===op:selected===op;r.onchange=()=>{selected=op;draft.choose=op;draft.method=method;pendingResponses[step]=draft};l.append(r,node('span',op));group.append(l)}fs.append(group);responseArea.append(fs);return}
+  const l=node('label',t('write'));input=node(open?'textarea':'input');if(!open)input.type='text';input.id='practiceAnswer';l.htmlFor=input.id;input.autocomplete='off';input.spellcheck=false;input.maxLength=1000;input.setAttribute('autocapitalize','off');input.value=saved?.got??draft.written??'';input.readOnly=!!saved;input.oninput=()=>{draft.written=input.value;draft.method=method;pendingResponses[step]=draft};responseArea.append(l,input);
  }
  function showResult(result){feedback.className='status '+(result.ok===null?'':result.ok?'good':'error');feedback.textContent=result.ok===null?result.message+(item.hint?' '+item.hint:'')+(a.mode==='read'&&result.method==='written'?' '+t('model')+': '+item.answer:''):result.message+(result.ok?'':' '+t('model')+': '+item.answer);}
  form.append(controls,responseArea,row,feedback);renderResponse();if(saved){showResult(saved);for(const r of form.querySelectorAll('input[name=method]'))r.disabled=true}
  form.onsubmit=e=>{e.preventDefault();if(saved||results[step])return;const got=method==='choose'?selected:method==='written'?input.value.trim():'';
   if(method!=='oral'&&!got){setLocalFeedback(t('empty'));return}
   let r;if(open||method==='oral')r={ok:null,message:t(method==='oral'?'oralReview':'openReview')};else{const [ok,msg]=compare(got,item.answer,a.mode);if(a.mode==='read'&&method==='written'){const near=punct(accent(lo(got)))===punct(accent(lo(item.answer)));r=near?{ok:true,message:t('correct')}:{ok:null,message:t('manualReview')}}else r={ok,message:t(msg)}}
-  r.method=method;r.got=got;results[step]=r;stopAudio();renderPractice();const nx=[...$('practiceCanvas').querySelectorAll('button')].find(x=>x.textContent===t('next'));nx?.focus();
+  r.method=method;r.got=got;results[step]=r;delete pendingResponses[step];stopAudio();renderPractice();const nx=[...$('practiceCanvas').querySelectorAll('button')].find(x=>x.textContent===t('next'));nx?.focus();
  };
  function setLocalFeedback(msg){feedback.textContent=msg;feedback.className='status error'}
  target.append(form);
@@ -457,7 +496,7 @@ function renderHelp(){
  $('helpSteps').replaceChildren(...helpSteps.map(s=>{const d=node('div','','tip');d.append(node('h3',s[lang==='va'?0:1]),node('p',s[lang==='va'?2:3]));return d}));
  $('tryHelp').textContent=bi('Prova l’exemple de lectura del pati','Probar el ejemplo de lectura del patio');
 }
-function remember(){drafts[lang]={course:$('course').value,mode:$('mode').value,theme:$('theme').value,title:$('title').value,source:$('source').value,exampleValues,results:results.slice(),step}}
+function remember(){drafts[lang]={course:$('course').value,mode:$('mode').value,theme:$('theme').value,title:$('title').value,source:$('source').value,exampleValues,results:results.slice(),pendingResponses:{...pendingResponses},step}}
 function renderLanguage(){
  document.documentElement.lang=lang==='va'?'ca-valencia':'es';
  $('nav').setAttribute('aria-label',bi('Seccions','Secciones'));$('languages').setAttribute('aria-label',bi('Idioma','Idioma'));
@@ -472,12 +511,12 @@ function renderLanguage(){
  $('responseList').replaceChildren(...['written','choose','oral'].map(k=>labelCheck(k,t(k),responseDefaults.has(k))));
  $('obsEvidence').value='';$('obsText').value='';$('copyObs').disabled=true;setStatus('obsStatus','');
  renderTeacher();renderHelp();
- if(draft){$('title').value=draft.title;$('source').value=draft.source;if(build()){results=draft.results||[];step=Math.min(draft.step||0,activity.items.length)}else{const ev=exampleValues;makeExample();exampleValues=ev;$('title').value=draft.title;$('source').value=draft.source;refreshDirty();if(view==='practice'){view='prepare';$('contentSettings').open=true}}}
+ if(draft){$('title').value=draft.title;$('source').value=draft.source;if(build()){results=draft.results||[];pendingResponses=draft.pendingResponses||{};step=Math.min(draft.step||0,activity.items.length)}else{const ev=exampleValues;makeExample();exampleValues=ev;$('title').value=draft.title;$('source').value=draft.source;refreshDirty();if(view==='practice'){view='prepare';$('contentSettings').open=true}}}
  else makeExample();
  switchView(view);
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{if(b.dataset.lang===lang)return;remember();defaults=activeSupports();responseDefaults=new Set(responseModes());stopAudio();lang=b.dataset.lang;renderLanguage()});
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{if(b.dataset.view==='practice')goPractice();else switchView(b.dataset.view)});
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{if(b.dataset.view==='practice')goPractice();else navigate(b.dataset.view)});
 document.querySelectorAll('[data-sheet]').forEach(b=>b.onclick=()=>selectSheet(b.dataset.sheet));
 $('course').onchange=()=>afterPick(true);$('mode').onchange=()=>afterPick(true);$('theme').onchange=()=>afterPick(false);
 $('title').oninput=refreshDirty;$('source').oninput=refreshDirty;
@@ -487,13 +526,14 @@ $('jumpResult').onclick=()=>{if(readyToUse())$('outputTitle').focus()};
 $('example').onclick=makeExample;$('start').onclick=()=>goPractice();$('project').onclick=()=>goPractice(true);
 $('digitalSupports').onchange=()=>{stopAudio();renderPractice()};$('restart').onclick=()=>resetPractice();
 $('makeObs').onclick=buildObservation;$('copyObs').onclick=clipObservation;
-$('tryHelp').onclick=()=>{$('course').value='p1';$('mode').value='read';refreshThemes('r0');makeExample();switchView('prepare');$('createTitle').scrollIntoView({block:'start'})};
+$('tryHelp').onclick=()=>{$('course').value='p1';$('mode').value='read';refreshThemes('r0');makeExample();navigate('prepare')};
 function setupPrint(){
  for(const id of ['common','adapted'])$(id).classList.toggle('print-page',$('printWhich').value==='both'||$('printWhich').value===id);
  $('key').classList.toggle('print-page',$('includeKey').checked);document.body.classList.add('print-mode');
 }
 $('print').onclick=()=>{if(!readyToUse())return;setupPrint();window.print()};window.addEventListener('beforeprint',setupPrint);window.addEventListener('afterprint',()=>document.body.classList.remove('print-mode'));
 renderLanguage();
+history.replaceState(initialRoute,'');applyRoute(initialRoute,false);
 
 </script>
 </body></html>
