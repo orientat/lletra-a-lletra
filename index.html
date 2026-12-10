@@ -24,6 +24,9 @@ button{color:#68163f;background:var(--soft);border:1px solid #c786ab;padding:8px
 .launch-copy{min-width:0;overflow-wrap:anywhere;line-height:1.2}.launch-copy strong{display:block;font-size:1rem}.launch-copy small{display:block;font-size:.81rem;font-weight:500;line-height:1.3;margin-top:.32rem;color:#704259}.launch-card[aria-pressed=true] small{color:#fff1f8}
 @media(max-width:890px){.launch-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.launch-nav{gap:8px;margin-bottom:16px}.launch-nav .launch-card{grid-template-columns:1fr;gap:7px;min-height:107px;padding:10px}.launch-icon{width:32px;height:32px}.launch-icon svg{width:19px;height:19px}.launch-copy strong{font-size:.92rem}.launch-copy small{font-size:.75rem}}
+
+.settings{margin:.65rem 0;border:1px solid var(--line);border-radius:14px;padding:.7rem;background:#fff}.settings>summary{cursor:pointer;font-weight:750;color:#701243;padding:.25rem}.settings[open]>summary{margin-bottom:.55rem}.settings fieldset{margin-block:.65rem}.support-count{font-size:.84em;font-weight:600;background:#fbe2ef;border-radius:20px;padding:2px 8px;white-space:nowrap}.builder-shortcuts,.sheet-actions{margin-top:.7rem}.sheet-actions{margin-bottom:.7rem}.sheet-actions .actions{margin-block:4px}.preview-stale #sheets{opacity:.64}.status:empty{display:none}#printPending{display:none}#voiceNotice{margin:0 0 1rem}#voiceNotice p{margin:.1rem 0 .45rem}#themeField[hidden]{display:none}
+@media print{#help,#voiceNotice{display:none!important}.preview-stale #sheets{display:none!important}.preview-stale #printPending{display:block;color:black}}
 </style></head>
 <body>
 <a class="skip" href="#main" data-t="skip"></a>
@@ -42,24 +45,27 @@ button{color:#68163f;background:var(--soft);border:1px solid #c786ab;padding:8px
 <p class="muted" data-t="createLead"></p>
 <form id="builder">
 <div class="fields"><label><span data-t="course"></span><select id="course"></select></label><label><span data-t="activity"></span><select id="mode"></select></label></div>
-<div class="fields"><label><span data-t="theme"></span><select id="theme"></select></label><label><span data-t="title"></span><input id="title" type="text" maxlength="80" autocomplete="off"></label></div>
+<div class="fields"><label id="themeField"><span data-t="theme"></span><select id="theme"></select></label></div>
+<div class="actions builder-shortcuts"><button type="button" id="example" data-t="example"></button><button type="button" id="jumpResult" data-t="jumpResult"></button></div>
+<p class="status" id="builderStatus" role="status"></p>
+<details class="settings" id="contentSettings"><summary data-t="editContent"></summary><div class="fields"><label><span data-t="title"></span><input id="title" type="text" maxlength="80" autocomplete="off"></label></div>
 <label for="source" data-t="source"></label><textarea id="source" rows="5" spellcheck="false" maxlength="4000" aria-describedby="hint"></textarea>
-<p id="hint" class="muted"></p><details class="tip"><summary data-t="personalise"></summary><p data-t="personaliseLead"></p></details>
+<p id="hint" class="muted"></p><p class="muted" data-t="personaliseLead"></p>
+<div class="actions"><button type="submit" class="primary" data-t="generate"></button></div></details>
+<details class="settings" id="duaSettings"><summary><span data-t="supports"></span> <span class="support-count" id="supportCount"></span></summary>
 <fieldset id="supports"><legend data-t="supports"></legend><p class="muted" data-t="supportLead"></p><div id="supportList"></div></fieldset>
-<fieldset><legend data-t="responseMode"></legend><div class="chips" id="responseList"></div></fieldset>
-<div class="actions"><button type="submit" class="primary" data-t="generate"></button><button type="button" id="example" data-t="example"></button></div>
-<p class="status" id="builderStatus" role="status"></p></form></section>
-<section class="panel" aria-labelledby="outputTitle"><div id="sheetHead"><span class="stamp" data-t="step2"></span><h2 id="outputTitle" data-t="output"></h2><p class="muted" data-t="outputLead"></p></div>
+<fieldset><legend data-t="responseMode"></legend><div class="chips" id="responseList"></div><p class="muted" data-t="selectResponse"></p></fieldset>
+</details></form></section>
+<section class="panel" aria-labelledby="outputTitle"><div id="sheetHead"><span class="stamp" data-t="step2"></span><h2 tabindex="-1" id="outputTitle" data-t="output"></h2><p class="muted" data-t="outputLead"></p></div>
 <div class="actions noprint" id="versions"><button type="button" data-sheet="common" data-t="common"></button><button type="button" data-sheet="adapted" data-t="adapted"></button></div>
-<div id="sheets"><article class="sheet" id="common"></article><article class="sheet" id="adapted" hidden></article><article class="sheet key" id="key" hidden></article></div>
-<div class="noprint">
+<div class="noprint sheet-actions">
 <div class="actions"><label><span data-t="printWhich"></span><select id="printWhich"></select></label><label class="inline"><input id="includeKey" type="checkbox"> <span data-t="key"></span></label></div>
 <div class="actions"><button type="button" id="print" data-t="print"></button><button type="button" class="primary" id="start" data-t="start"></button><button type="button" id="project" data-t="project"></button></div>
-</div></section>
+</div><p id="printPending" data-t="pendingEdit"></p><div id="sheets"><article class="sheet" id="common"></article><article class="sheet" id="adapted" hidden></article><article class="sheet key" id="key" hidden></article></div></section>
 </div></div>
 <section id="practice" class="panel" hidden aria-labelledby="practiceTitle">
-<div class="title-row"><div><span class="stamp" data-t="step3"></span><h2 id="practiceTitle" data-t="practice"></h2></div><div class="actions"><label class="inline"><input id="digitalSupports" type="checkbox" checked> <span data-t="useSupports"></span></label><button id="restart" type="button" data-t="restart"></button></div></div>
-<p id="practiceIntro" class="muted"></p><div id="practiceCanvas" class="practice"></div>
+<div class="title-row"><div><span class="stamp" data-t="step3"></span><h2 tabindex="-1" id="practiceTitle" data-t="practice"></h2></div><div class="actions"><label class="inline"><input id="digitalSupports" type="checkbox" checked> <span data-t="useSupports"></span></label><button id="restart" type="button" data-t="restart"></button></div></div>
+<p id="practiceIntro" class="muted"></p><div id="voiceNotice" class="tip" hidden><p id="voiceNoticeText"></p><details><summary data-t="voiceHelp"></summary><p data-t="voiceHelpLead"></p></details></div><div id="practiceCanvas" class="practice"></div>
 </section>
 <section id="teacher" class="panel" hidden aria-labelledby="teacherTitle">
 <span class="stamp" data-t="teacher"></span><h2 id="teacherTitle" data-t="teacherTitle"></h2><p class="muted" data-t="teacherLead"></p>
@@ -78,7 +84,7 @@ button{color:#68163f;background:var(--soft);border:1px solid #c786ab;padding:8px
 const ui={va:{},es:{}};
 const bilingual=(k,va,es)=>{ui.va[k]=va;ui.es[k]=es};
 [
-['navPrepare','Crea, adapta i imprimix','Crea, adapta e imprime'],['navPractice','Fes l’activitat en pantalla','Haz la actividad en pantalla'],['navTeacher','Orientacions i observacions','Orientaciones y observaciones'],['navHelp','Comença amb un exemple','Empieza con un ejemplo'],['signatureRole','Orientació educativa','Orientación educativa'],['audioLoading','Preparant la veu…','Preparando la voz…'],['audioPlaying','Reproduint el text…','Reproduciendo el texto…'],['skip','Ves al contingut','Ir al contenido'],['brand','Una eina d’Orienta’t','Una herramienta de Orienta’t'],['tag','Llegir, escriure i participar amb una mateixa activitat i els suports que cadascú necessita.','Leer, escribir y participar con una misma actividad y los apoyos que cada cual necesita.'],
+['navPrepare','Crea, adapta i imprimix','Crea, adapta e imprime'],['navPractice','Fes l’activitat en pantalla','Haz la actividad en pantalla'],['navTeacher','Orientacions i observacions','Orientaciones y observaciones'],['navHelp','Comença amb un exemple','Empieza con un ejemplo'],['replaceExample','Substituïx el contingut per l’exemple','Sustituye el contenido por el ejemplo'],['selectResponse','Si no marques cap opció, es manté la resposta per escrit.','Si no marcas ninguna opción, se mantiene la respuesta escrita.'],['jumpResult','Ves a la fitxa','Ir a la ficha'],['editContent','Edita el contingut','Editar el contenido'],['readyExample','Exemple actualitzat. Ja el pots practicar o imprimir.','Ejemplo actualizado. Ya puedes practicarlo o imprimirlo.'],['pendingEdit','Tens canvis sense aplicar. Revisa el contingut i prem «Actualitza la fitxa».','Hay cambios pendientes. Revisa el contenido y pulsa «Actualizar la ficha».'],['manualReview','La resposta pot estar expressada d’una altra manera. Compara-la amb el model o revisa-la amb el docent.','La respuesta puede expresarse de otra manera. Compárala con el modelo o revísala con el docente.'],['voiceHelp','Què faig si no se sent?','¿Qué hago si no suena?'],['voiceHelpLead','Comprova el volum i les veus de síntesi disponibles al dispositiu. Tria una veu local de la llengua de l’activitat. Si no n’hi ha, el docent pot llegir des del botó «Mostra el text al docent», sense ensenyar-lo a l’alumnat.','Comprueba el volumen y las voces de síntesis disponibles en el dispositivo. Elige una voz local del idioma de la actividad. Si no hay ninguna, el docente puede leer desde «Mostrar el texto al docente», sin enseñárselo al alumnado.'],['voiceNoticeRead','No s’ha detectat cap veu local compatible. Pots llegir el text en pantalla o demanar al docent que el llija.','No se ha detectado una voz local compatible. Puedes leer el texto en pantalla o pedir al docente que lo lea.'],['voiceNoticeDict','No s’ha detectat cap veu local compatible per al dictat. El docent pot llegir el text sense mostrar-lo a l’alumnat.','No se ha detectado una voz local compatible para el dictado. El docente puede leer el texto sin mostrarlo al alumnado.'],['dictTheme','Text del dictat','Texto del dictado'],['signatureRole','Orientació educativa','Orientación educativa'],['audioLoading','Preparant la veu…','Preparando la voz…'],['audioPlaying','Reproduint el text…','Reproduciendo el texto…'],['skip','Ves al contingut','Ir al contenido'],['brand','Una eina d’Orienta’t','Una herramienta de Orienta’t'],['tag','Llegir, escriure i participar amb una mateixa activitat i els suports que cadascú necessita.','Leer, escribir y participar con una misma actividad y los apoyos que cada cual necesita.'],
 ['prepare','Prepara fitxes','Prepara fichas'],['practice','Practica','Practica'],['teacher','Racó docent','Rincón docente'],['help','Què és i com s’utilitza','Qué es y cómo se usa'],
 ['step1','1 · Prepara','1 · Prepara'],['step2','2 · Revisa i adapta','2 · Revisa y adapta'],['step3','3 · Practica','3 · Practica'],
 ['create','Crea una activitat','Crea una actividad'],['createLead','Tria un exemple del banc o posa el teu propi contingut.','Elige un ejemplo del banco o escribe tu propio contenido.'],
@@ -214,6 +220,7 @@ const node=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textCont
 const button=(text,action,cls='')=>{const b=node('button',text,cls);b.type='button';b.onclick=action;return b};
 const options=(id,rows,requested)=>{const s=$(id), prior=requested??s.value;s.replaceChildren(...rows.map(([k,label])=>{const o=node('option',label);o.value=k;return o}));if(rows.some(r=>r[0]===prior))s.value=prior;return s};
 const checked=k=>document.querySelector('#supports input[data-id="'+k+'"]')?.checked??false;
+let exampleValues=null, appliedValues=null;const formKey=()=>JSON.stringify(['course','mode','theme','title','source'].map(id=>$(id).value));
 let defaults=new Set(['large','steps','visual','focus']), responseDefaults=new Set(['written','choose','oral']);
 const whitespace=s=>s.normalize('NFC').replace(/[’‘]/g,"'").trim().replace(/\s+/g,' ');
 const lo=s=>whitespace(s).toLocaleLowerCase(lang==='va'?'ca':'es');
@@ -231,9 +238,9 @@ const compare=(got,target,mode)=>{
 };
 function labelCheck(id,caption,yes){const l=node('label');const c=node('input');c.type='checkbox';c.dataset.id=id;c.checked=yes;l.append(c,node('span',caption));return l}
 const band=id=>id.startsWith('i')?0:(Number(id[1])<=2?1:2);
-function themesFor(mode,course){if(mode==='read')return readings[lang][band(course)].map((r,i)=>['r'+i,r[0]]);return themes.map(x=>[x[0],x[indexLang()]])}
+function themesFor(mode,course){if(mode==='read'||(mode==='dict'&&band(course)===2))return readings[lang][band(course)].map((r,i)=>['r'+i,r[0]]);return themes.map(x=>[x[0],x[indexLang()]])}
 const currentMode=()=>modes.find(x=>x[0]===$('mode').value)||modes[0];
-function refreshThemes(requested){options('theme',themesFor($('mode').value,$('course').value),requested);$('hint').textContent=t(currentMode()[3]);}
+function refreshThemes(requested){const m=$('mode').value,d=m==='dict'&&band($('course').value)===2;options('theme',themesFor(m,$('course').value),requested);$('themeField').hidden=['write','spell'].includes(m);$('themeField').firstElementChild.textContent=t(d?'dictTheme':'theme');$('hint').textContent=t(currentMode()[3]);}
 function picture(text){const words=text.toLocaleLowerCase(lang==='va'?'ca':'es').match(/\p{L}+/gu)||[], map=new Map(themes.flatMap(x=>x[3].map(w=>{const a=w.split('|');return [a[indexLang()-1].replace(/-/g,''),a[2]]})));return [...new Set(words.map(w=>map.get(w)).filter(Boolean))].slice(0,2).join(' ')}
 function setStatus(id,msg,cls=''){const e=$(id);e.className='status '+cls;e.textContent=msg;}
 function makeExample(){
@@ -241,11 +248,41 @@ function makeExample(){
  const words=th[3].slice(0,b===0?4:b===1?6:8).map(x=>x.split('|')[indexLang()-1]);
  if(m==='read'){const r=readings[lang][b][Number($('theme').value.slice(1))||0];title=r[0];src=r[1]+'\n\n'+r.slice(2).join('\n')}
  else if(m==='spell'){title=t('activity')+' · '+currentMode()[indexLang()];src=spelling[lang][b].join('\n')}
- else if(m==='write'){title=th[indexLang()]+' · '+currentMode()[indexLang()];src=writing[lang][b].join('\n')}
+ else if(m==='write'){title=currentMode()[indexLang()];src=writing[lang][b].join('\n')}
  else if(m==='syll'){src=words.join('\n')}
- else if(m==='dict'&&b===2){src=readings[lang][2][$('theme').selectedIndex%readings[lang][2].length][1].match(/[^.!?]+[.!?]?/g).map(s=>s.trim()).filter(Boolean).join('\n')}
+ else if(m==='dict'&&b===2){const r=readings[lang][2][Number($('theme').value.slice(1))||0];title=r[0];src=r[1].match(/[^.!?]+[.!?]?/g).map(s=>s.trim()).filter(Boolean).join('\n')}
  else src=words.map(w=>w.replace(/-/g,'')).join('\n');
- $('title').value=title;$('source').value=src;build();setStatus('builderStatus','');
+ $('title').value=title;$('source').value=src;exampleValues=[title,src];if(build())setStatus('builderStatus',t('readyExample'),'good');
+}
+function exampleUnedited(){return exampleValues&&exampleValues[0]===$('title').value&&exampleValues[1]===$('source').value}
+function dirty(){return appliedValues!==formKey()}
+function refreshDirty(){
+ const pending=dirty();$('prepare').classList.toggle('preview-stale',pending);$('example').textContent=t(!exampleUnedited()?'replaceExample':'example');
+ if(pending)setStatus('builderStatus',t('pendingEdit'),'error');
+ else setStatus('builderStatus','','');
+}
+function afterPick(refresh){
+ const canReplace=exampleUnedited();
+ if(refresh)refreshThemes();
+ if(canReplace)makeExample();
+ else {$('contentSettings').open=true;refreshDirty()}
+}
+function updateAdaptation(){
+ $('supportCount').textContent=''+activeSupports().size;
+ if(!activity)return;
+ activity.supports=activeSupports();activity.response=responseModes();
+ if(!activity.response.length)activity.response=['written'];
+ redrawSheets();selectSheet('adapted');
+}
+function readyToUse(){
+ if(!dirty())return true;
+ $('contentSettings').open=true;
+ if(build())return true;
+ switchView('prepare');$('source').focus();return false;
+}
+function goPractice(projecting=false){
+ if(!readyToUse())return;
+ projection=projecting;switchView('practice');$('practiceTitle').focus();
 }
 function rotate(a,n){if(a.length<2)return a;const p=(n+1)%a.length;return a.slice(p).concat(a.slice(0,p))}
 function readInput(mode,s){
@@ -282,6 +319,7 @@ function build(){
  if(!parsed||parsed==='many'){setStatus('builderStatus',t(parsed==='many'?'tooMany':'missing'),'error');return false}
  const allowed=responseModes();if(!allowed.length)allowed.push('written');
  activity={...parsed,mode,course:$('course').value,title:$('title').value.trim()||levels.find(x=>x[0]===$('course').value)[indexLang()],supports:activeSupports(),response:allowed};
+ appliedValues=formKey();$('prepare').classList.remove('preview-stale');$('example').textContent=t(!exampleUnedited()?'replaceExample':'example');$('supportCount').textContent=''+activity.supports.size;
  redrawSheets();resetPractice();setStatus('builderStatus',t('saved'),'good');return true;
 }
 function sheetClass(use){return ['sheet',...['large','spaced','contrast','steps'].filter(s=>use.has(s))].join(' ')}
@@ -318,7 +356,7 @@ function switchView(name){
  if(name!=='practice'){stopAudio();projection=false}
  view=name;for(const k of ['prepare','practice','teacher','help'])$(k).hidden=k!==name;
  document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.view===name)));
- if(name==='practice')renderPractice();
+ if(name==='practice')renderPractice();else $('voiceNotice').hidden=true;
 }
 let audioStatus=null, audioTimer=null;
 function stopAudio(){audioToken++;clearTimeout(audioTimer);if(audioStatus)audioStatus.textContent='';audioStatus=null;if('speechSynthesis' in window)speechSynthesis.cancel()}
@@ -343,14 +381,21 @@ function listen(s,status){
   speechSynthesis.resume();speechSynthesis.speak(u);
  } catch {fail()}
 }
+function refreshVoiceNotice(){
+ const show=view==='practice'&&activity&&['read','dict'].includes(activity.mode)&&!localVoice();
+ $('voiceNotice').hidden=!show;
+ if(show)$('voiceNoticeText').textContent=t(activity.mode==='dict'?'voiceNoticeDict':'voiceNoticeRead');
+}
+speechSynthesisSafe();
+function speechSynthesisSafe(){if('speechSynthesis' in window)window.speechSynthesis.addEventListener?.('voiceschanged',refreshVoiceNotice)}
 function resetPractice(){step=0;results=[];stopAudio();if(view==='practice')renderPractice();}
 function responseLabel(k){return t({written:'written',choose:'choose',oral:'oral'}[k])}
 function renderPractice(){
- const target=$('practiceCanvas');target.replaceChildren();if(!activity)return;
+ const target=$('practiceCanvas');target.replaceChildren();if(!activity)return;refreshVoiceNotice();
  const a=activity, adapted=$('digitalSupports').checked,use=adapted?a.supports:new Set(), item=a.items[step],done=!item;
  $('practiceIntro').textContent=t('practiceLead');target.className='practice '+sheetClass(use).replace(/^sheet/,'')+(projection?' present':'');
  if(done){const assessed=results.filter(x=>x.ok!==null),good=assessed.filter(x=>x.ok).length;target.append(node('h3',t('done')),node('p',t('doneCorrect')+': '+good+' / '+assessed.length+'.'),node('p',t('doneOpen')+': '+(results.length-assessed.length)+'.'));return}
- const progress=node('p',''+(step+1)+' / '+a.items.length,'progress');progress.setAttribute('aria-label',bi('Ítem','Ítem')+' '+progress.textContent);target.append(progress);
+ const progress=node('p',bi('Ítem','Ítem')+' '+(step+1)+' / '+a.items.length,'progress');progress.tabIndex=-1;target.append(progress);
  if(projection)target.append(button(t('exitProjection'),()=>{projection=false;renderPractice()}));
  if(use.has('steps'))target.append(node('p',t('guidePrompt'),'muted'));
  const audioMsg=node('p','','status muted audio-status');audioMsg.setAttribute('role','status');
@@ -377,7 +422,7 @@ function renderPractice(){
  if(available.length>1){const f=node('fieldset');f.append(node('legend',t('responseMode')));const ch=node('div','','chips');
   for(const k of available){const l=node('label'),r=node('input');r.type='radio';r.name='method';r.value=k;r.checked=method===k;r.onchange=()=>{method=k;renderResponse()};l.append(r,node('span',responseLabel(k)));ch.append(l)}
   f.append(ch);controls.append(f);}
- const row=node('div','','actions'),verify=node('button',t(method==='oral'?'submitOral':'check'),'primary');verify.type='submit';const next=button(t('next'),()=>{step++;stopAudio();renderPractice()});next.disabled=!saved;
+ const row=node('div','','actions'),verify=node('button',t(method==='oral'?'submitOral':'check'),'primary');verify.type='submit';const next=button(t('next'),()=>{step++;stopAudio();renderPractice();($('practiceCanvas').querySelector('.progress')||$('practiceTitle')).focus()});next.disabled=!saved;
  if(step>0)row.append(button(t('prev'),()=>{step--;stopAudio();renderPractice()}));row.append(verify,next);
  let input, selected;
  function renderResponse(){
@@ -386,11 +431,11 @@ function renderPractice(){
   if(method==='choose'){const fs=node('fieldset');fs.append(node('legend',t('choose')));const group=node('div','','chips');for(const op of item.options){const l=node('label'),r=node('input');r.type='radio';r.name='answer';r.value=op;r.disabled=!!saved;r.checked=!!saved&&saved.got===op;r.onchange=()=>selected=op;l.append(r,node('span',op));group.append(l)}fs.append(group);responseArea.append(fs);return}
   const l=node('label',t('write'));input=node(open?'textarea':'input');if(!open)input.type='text';input.id='practiceAnswer';l.htmlFor=input.id;input.autocomplete='off';input.spellcheck=false;input.maxLength=1000;input.setAttribute('autocapitalize','off');input.value=saved?.got||'';input.readOnly=!!saved;responseArea.append(l,input);
  }
- function showResult(result){feedback.className='status '+(result.ok===null?'':result.ok?'good':'error');feedback.textContent=result.ok===null?result.message+(item.hint?' '+item.hint:''):result.message+(result.ok?'':' '+t('model')+': '+item.answer);}
+ function showResult(result){feedback.className='status '+(result.ok===null?'':result.ok?'good':'error');feedback.textContent=result.ok===null?result.message+(item.hint?' '+item.hint:'')+(a.mode==='read'&&result.method==='written'?' '+t('model')+': '+item.answer:''):result.message+(result.ok?'':' '+t('model')+': '+item.answer);}
  form.append(controls,responseArea,row,feedback);renderResponse();if(saved){showResult(saved);for(const r of form.querySelectorAll('input[name=method]'))r.disabled=true}
  form.onsubmit=e=>{e.preventDefault();if(saved||results[step])return;const got=method==='choose'?selected:method==='written'?input.value.trim():'';
   if(method!=='oral'&&!got){setLocalFeedback(t('empty'));return}
-  let r;if(open||method==='oral')r={ok:null,message:t(method==='oral'?'oralReview':'openReview')};else{const [ok,msg]=compare(got,item.answer,a.mode);r={ok,message:t(msg)}}
+  let r;if(open||method==='oral')r={ok:null,message:t(method==='oral'?'oralReview':'openReview')};else{const [ok,msg]=compare(got,item.answer,a.mode);if(a.mode==='read'&&method==='written'){const near=punct(accent(lo(got)))===punct(accent(lo(item.answer)));r=near?{ok:true,message:t('correct')}:{ok:null,message:t('manualReview')}}else r={ok,message:t(msg)}}
   r.method=method;r.got=got;results[step]=r;stopAudio();renderPractice();const nx=[...$('practiceCanvas').querySelectorAll('button')].find(x=>x.textContent===t('next'));nx?.focus();
  };
  function setLocalFeedback(msg){feedback.textContent=msg;feedback.className='status error'}
@@ -412,13 +457,13 @@ function renderHelp(){
  $('helpSteps').replaceChildren(...helpSteps.map(s=>{const d=node('div','','tip');d.append(node('h3',s[lang==='va'?0:1]),node('p',s[lang==='va'?2:3]));return d}));
  $('tryHelp').textContent=bi('Prova l’exemple de lectura del pati','Probar el ejemplo de lectura del patio');
 }
-function remember(){drafts[lang]={course:$('course').value,mode:$('mode').value,theme:$('theme').value,title:$('title').value,source:$('source').value}}
+function remember(){drafts[lang]={course:$('course').value,mode:$('mode').value,theme:$('theme').value,title:$('title').value,source:$('source').value,exampleValues,results:results.slice(),step}}
 function renderLanguage(){
  document.documentElement.lang=lang==='va'?'ca-valencia':'es';
  $('nav').setAttribute('aria-label',bi('Seccions','Secciones'));$('languages').setAttribute('aria-label',bi('Idioma','Idioma'));
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
- const draft=drafts[lang];
+ const draft=drafts[lang];exampleValues=draft?.exampleValues??null;
  options('course',levels.map(x=>[x[0],x[indexLang()]]),draft?.course||'p1');
  options('mode',modes.map(x=>[x[0],x[indexLang()]]),draft?.mode||'read');
  refreshThemes(draft?.theme);
@@ -427,15 +472,19 @@ function renderLanguage(){
  $('responseList').replaceChildren(...['written','choose','oral'].map(k=>labelCheck(k,t(k),responseDefaults.has(k))));
  $('obsEvidence').value='';$('obsText').value='';$('copyObs').disabled=true;setStatus('obsStatus','');
  renderTeacher();renderHelp();
- if(draft){$('title').value=draft.title;$('source').value=draft.source;if(!build()){makeExample();$('title').value=draft.title;$('source').value=draft.source;setStatus('builderStatus',t('missing'),'error')}}
+ if(draft){$('title').value=draft.title;$('source').value=draft.source;if(build()){results=draft.results||[];step=Math.min(draft.step||0,activity.items.length)}else{const ev=exampleValues;makeExample();exampleValues=ev;$('title').value=draft.title;$('source').value=draft.source;refreshDirty();if(view==='practice'){view='prepare';$('contentSettings').open=true}}}
  else makeExample();
  switchView(view);
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{if(b.dataset.lang===lang)return;remember();defaults=activeSupports();responseDefaults=new Set(responseModes());stopAudio();lang=b.dataset.lang;renderLanguage()});
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{if(b.dataset.view==='practice')goPractice();else switchView(b.dataset.view)});
 document.querySelectorAll('[data-sheet]').forEach(b=>b.onclick=()=>selectSheet(b.dataset.sheet));
-$('course').onchange=()=>refreshThemes();$('mode').onchange=()=>refreshThemes();$('builder').onsubmit=e=>{e.preventDefault();build()};
-$('example').onclick=makeExample;$('start').onclick=()=>switchView('practice');$('project').onclick=()=>{switchView('practice');projection=true;renderPractice();$('practiceTitle').scrollIntoView({block:'start'})};
+$('course').onchange=()=>afterPick(true);$('mode').onchange=()=>afterPick(true);$('theme').onchange=()=>afterPick(false);
+$('title').oninput=refreshDirty;$('source').oninput=refreshDirty;
+$('supports').onchange=updateAdaptation;$('responseList').onchange=updateAdaptation;
+$('builder').onsubmit=e=>{e.preventDefault();if(!build()){$('contentSettings').open=true;$('source').focus()}};
+$('jumpResult').onclick=()=>{if(readyToUse())$('outputTitle').focus()};
+$('example').onclick=makeExample;$('start').onclick=()=>goPractice();$('project').onclick=()=>goPractice(true);
 $('digitalSupports').onchange=()=>{stopAudio();renderPractice()};$('restart').onclick=()=>resetPractice();
 $('makeObs').onclick=buildObservation;$('copyObs').onclick=clipObservation;
 $('tryHelp').onclick=()=>{$('course').value='p1';$('mode').value='read';refreshThemes('r0');makeExample();switchView('prepare');$('createTitle').scrollIntoView({block:'start'})};
@@ -443,7 +492,7 @@ function setupPrint(){
  for(const id of ['common','adapted'])$(id).classList.toggle('print-page',$('printWhich').value==='both'||$('printWhich').value===id);
  $('key').classList.toggle('print-page',$('includeKey').checked);document.body.classList.add('print-mode');
 }
-$('print').onclick=()=>{setupPrint();window.print()};window.addEventListener('beforeprint',setupPrint);window.addEventListener('afterprint',()=>document.body.classList.remove('print-mode'));
+$('print').onclick=()=>{if(!readyToUse())return;setupPrint();window.print()};window.addEventListener('beforeprint',setupPrint);window.addEventListener('afterprint',()=>document.body.classList.remove('print-mode'));
 renderLanguage();
 
 </script>
