@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="ca-valencia">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prepara activitats de lectoescriptura, combina suports DUA i practica en valencià o castellà.">
+<title>Lletra a lletra · Orienta’t</title><style>
+:root{color-scheme:light;--text:#30192a;--sub:#644759;--mag:#a01660;--dark:#511335;--card:#fff;--line:#e6c6d6;--soft:#ffedf5;--bg:#fff8fb;--paper:#fffdfd;--green:#1d603b;--red:#9c1c32}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.53 system-ui,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:20px}.skip{position:absolute;top:-150px;background:white;padding:10px;color:var(--dark)}.skip:focus{top:0;z-index:3}
+header{background:#59123b;color:white;border-bottom:5px solid #ee9bc7}.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;padding-block:28px}.hero h1{font-size:clamp(2.4rem,7vw,4.35rem);letter-spacing:-.04em;margin-block:0 .2em;line-height:1}.hero-copy{max-width:62ch;color:#ffe9f3}.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.81rem;font-weight:780}p,h2,h3{margin:0 0 .58em}h2{font-size:1.55rem;line-height:1.2}h3{font-size:1.18rem;line-height:1.27}.language,.nav,.actions,.fields,.chips{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.language{padding-top:4px}.nav{margin:2px 0 16px}.actions{margin:12px 0}.fields{align-items:flex-end;margin-bottom:9px}.fields>*{flex:1;min-width:134px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.panel{padding:clamp(14px,3vw,25px);background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 9px 23px #6219420a}.stamp{display:inline-block;margin-bottom:9px;padding:3px 9px;background:var(--soft);color:#741b49;border-radius:20px;font-size:.81rem;font-weight:780}.muted,footer{font-size:.92rem;color:var(--sub)}.status{min-height:1.5em;margin:9px 0 0}.status.error,.err{color:var(--red)}.status.good,.ok{color:var(--green)}.inline{display:inline-flex;align-items:center;gap:7px;max-width:100%}
+button{color:#68163f;background:var(--soft);border:1px solid #c786ab;padding:8px 13px;border-radius:12px;font:inherit;font-weight:730;min-height:44px;cursor:pointer}button[aria-pressed=true],button.primary{color:white;background:var(--mag);border-color:var(--mag)}button:hover:not(:disabled){filter:brightness(.94)}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #82205d;outline-offset:3px}input,textarea,select{font:inherit;color:inherit}input[type=checkbox],input[type=radio]{accent-color:var(--mag);min-width:1.1rem;height:1.1rem}select,textarea,input[type=text]{width:100%;border:1px solid #bb8aa8;border-radius:11px;background:white;padding:9px 10px}textarea{resize:vertical;min-height:5rem}label,legend{font-weight:720}label>select,label>input[type=text]{display:block;margin-top:3px}fieldset{border:0;padding:0;margin:13px 0}.chips label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--soft);padding:4px 8px;border-radius:9px;font-size:.92rem}.chip-section{margin:6px 0}.chip-section>span{display:block;color:var(--sub);font-weight:720;font-size:.86rem}.tip,details.guide{background:#fffafc;border:1px solid #efd6e4;border-radius:12px;padding:8px 10px;margin:6px 0}summary{cursor:pointer;font-weight:700}details p{margin:7px 0 2px}
+.sheet{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);overflow-wrap:anywhere}.sheet header{background:none;color:inherit;border:0}.sheet p{white-space:pre-wrap}.sheet li{margin-block:10px;break-inside:avoid}.sheet ol{padding-inline-start:1.8rem}.item-note{font-size:.85em;color:var(--sub);display:block}.writing-line{height:1.55em;border-bottom:1px solid currentColor}.sheet .model{font-weight:700}.sourceBlock{padding:10px 12px;border-left:4px solid #c6649a;margin:13px 0;background:#fff0f8}.large{font-size:1.28em;line-height:1.6}.spaced{letter-spacing:.035em;word-spacing:.12em;line-height:1.75}.contrast{background:white;color:black;border-color:black}.contrast .muted,.contrast .item-note{color:#262626}.steps li,.stepTask{border:1px solid var(--line);border-radius:11px;padding:9px 9px 9px 6px}.coverNext li:not(.revealed){opacity:.42}.pic{display:inline-block;margin-inline-end:.4em;font-size:1.42em;line-height:1;vertical-align:middle}.choices{display:flex;flex-wrap:wrap;gap:8px;margin-block:8px}.choices>span{background:#faedf5;padding:3px 8px;border-radius:7px;display:inline-block}.practice{max-width:800px}.task{padding:13px;border:1px solid var(--line);border-radius:13px;overflow-wrap:anywhere}.progress{font-variant-numeric:tabular-nums;font-weight:700;color:var(--sub)}.title-row{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap}.dua-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:13px 0}.dua-cards>div{background:var(--soft);border-radius:14px;padding:12px}.teacher-layout{margin-top:20px}.hidden-feedback:empty{display:none}.present .task{font-size:clamp(1.4rem,4vw,2.4rem)}
+@media(max-width:760px){.layout,.dua-cards{grid-template-columns:1fr}.wrap{padding:13px}.panel{border-radius:16px}button{padding-inline:10px}}
+@page{size:A4;margin:15mm}
+@media print{body{background:white;color:black}body>header,body>footer,.skip,#nav,.noprint,#prepare .layout>.panel:first-child,#sheetHead,#practice,#teacher{display:none!important} #prepare{display:block!important}main,.panel,.sheet{border:0;margin:0;padding:0;max-width:none;box-shadow:none;background:white}.wrap{padding:0}.layout{display:block}.sheet .sourceBlock,.choices>span{background:none}.sheet li{margin-block:11px}.sheet.large{font-size:16pt}.steps li{border-color:#999}.print-mode #sheets>article{display:none!important}.print-mode #sheets>article.print-page{display:block!important}.print-mode #sheets>article.print-page+.print-page,.print-mode #key.print-page{break-before:page}.sheet .writing-line{height:1.8em}}
+@media(max-width:440px){.fields>*{min-width:100%}.fields{gap:7px}.actions>label:not(.inline){width:100%}}
+
+</style></head>
+<body>
+<a class="skip" href="#main" data-t="skip"></a>
+<header><div class="wrap hero"><div><p class="eyebrow" data-t="brand"></p><h1>Lletra a lletra</h1><p class="hero-copy" data-t="tag"></p></div>
+<div class="language" id="languages" role="group"><button type="button" lang="ca-valencia" data-lang="va">Valencià</button><button type="button" lang="es" data-lang="es">Castellano</button></div></div></header>
+<main id="main" class="wrap">
+<nav class="nav" id="nav" aria-label="Seccions">
+<button type="button" data-view="prepare"><span aria-hidden="true">▤</span> <span data-t="prepare"></span></button>
+<button type="button" data-view="practice"><span aria-hidden="true">✎</span> <span data-t="practice"></span></button>
+<button type="button" data-view="teacher"><span aria-hidden="true">◇</span> <span data-t="teacher"></span></button>
+<button type="button" data-view="help"><span aria-hidden="true">?</span> <span data-t="help"></span></button>
+</nav>
+<div id="prepare">
+<div class="layout">
+<section class="panel" aria-labelledby="createTitle"><span class="stamp" data-t="step1"></span><h2 id="createTitle" data-t="create"></h2>
+<p class="muted" data-t="createLead"></p>
+<form id="builder">
+<div class="fields"><label><span data-t="course"></span><select id="course"></select></label><label><span data-t="activity"></span><select id="mode"></select></label></div>
+<div class="fields"><label><span data-t="theme"></span><select id="theme"></select></label><label><span data-t="title"></span><input id="title" type="text" maxlength="80" autocomplete="off"></label></div>
+<label for="source" data-t="source"></label><textarea id="source" rows="5" spellcheck="false" maxlength="4000" aria-describedby="hint"></textarea>
+<p id="hint" class="muted"></p><details class="tip"><summary data-t="personalise"></summary><p data-t="personaliseLead"></p></details>
+<fieldset id="supports"><legend data-t="supports"></legend><p class="muted" data-t="supportLead"></p><div id="supportList"></div></fieldset>
+<fieldset><legend data-t="responseMode"></legend><div class="chips" id="responseList"></div></fieldset>
+<div class="actions"><button type="submit" class="primary" data-t="generate"></button><button type="button" id="example" data-t="example"></button></div>
+<p class="status" id="builderStatus" role="status"></p></form></section>
+<section class="panel" aria-labelledby="outputTitle"><div id="sheetHead"><span class="stamp" data-t="step2"></span><h2 id="outputTitle" data-t="output"></h2><p class="muted" data-t="outputLead"></p></div>
+<div class="actions noprint" id="versions"><button type="button" data-sheet="common" data-t="common"></button><button type="button" data-sheet="adapted" data-t="adapted"></button></div>
+<div id="sheets"><article class="sheet" id="common"></article><article class="sheet" id="adapted" hidden></article><article class="sheet key" id="key" hidden></article></div>
+<div class="noprint">
+<div class="actions"><label><span data-t="printWhich"></span><select id="printWhich"></select></label><label class="inline"><input id="includeKey" type="checkbox"> <span data-t="key"></span></label></div>
+<div class="actions"><button type="button" id="print" data-t="print"></button><button type="button" class="primary" id="start" data-t="start"></button><button type="button" id="project" data-t="project"></button></div>
+</div></section>
+</div></div>
+<section id="practice" class="panel" hidden aria-labelledby="practiceTitle">
+<div class="title-row"><div><span class="stamp" data-t="step3"></span><h2 id="practiceTitle" data-t="practice"></h2></div><div class="actions"><label class="inline"><input id="digitalSupports" type="checkbox" checked> <span data-t="useSupports"></span></label><button id="restart" type="button" data-t="restart"></button></div></div>
+<p id="practiceIntro" class="muted"></p><div id="practiceCanvas" class="practice"></div>
+</section>
+<section id="teacher" class="panel" hidden aria-labelledby="teacherTitle">
+<span class="stamp" data-t="teacher"></span><h2 id="teacherTitle" data-t="teacherTitle"></h2><p class="muted" data-t="teacherLead"></p>
+<div class="dua-cards" id="duaCards"></div>
+<div class="layout teacher-layout"><div><h3 data-t="guidance"></h3><div id="guidance"></div></div>
+<div><h3 data-t="observation"></h3><p class="muted" data-t="observationLead"></p><div class="fields"><label><span data-t="area"></span><select id="obsArea"></select></label><label><span data-t="progress"></span><select id="obsLevel"></select></label></div>
+<label for="obsEvidence" data-t="evidence"></label><textarea id="obsEvidence" rows="3" maxlength="240" autocomplete="off"></textarea>
+<div class="actions"><button id="makeObs" type="button" class="primary" data-t="makeObs"></button><button id="copyObs" type="button" data-t="copy" disabled></button></div>
+<label for="obsText" data-t="observation"></label><textarea id="obsText" rows="7" readonly></textarea><p id="obsStatus" class="status" role="status"></p></div></div>
+</section>
+<section id="help" class="panel" hidden><span class="stamp" data-t="help"></span><h2 data-t="helpTitle"></h2><p data-t="helpLead"></p><div id="helpSteps"></div><div class="actions"><button type="button" class="primary" id="tryHelp"></button></div></section>
+</main>
+<footer class="wrap"><p data-t="privacy"></p><p data-t="limits"></p></footer>
+<script>
+'use strict';
+const ui={va:{},es:{}};
+const bilingual=(k,va,es)=>{ui.va[k]=va;ui.es[k]=es};
+[
+['skip','Ves al contingut','Ir al contenido'],['brand','Una eina d’Orienta’t','Una herramienta de Orienta’t'],['tag','Llegir, escriure i participar amb una mateixa activitat i els suports que cadascú necessita.','Leer, escribir y participar con una misma actividad y los apoyos que cada cual necesita.'],
+['prepare','Prepara fitxes','Prepara fichas'],['practice','Practica','Practica'],['teacher','Racó docent','Rincón docente'],['help','Què és i com s’utilitza','Qué es y cómo se usa'],
+['step1','1 · Prepara','1 · Prepara'],['step2','2 · Revisa i adapta','2 · Revisa y adapta'],['step3','3 · Practica','3 · Practica'],
+['create','Crea una activitat','Crea una actividad'],['createLead','Tria un exemple del banc o posa el teu propi contingut.','Elige un ejemplo del banco o escribe tu propio contenido.'],
+['course','Curs','Curso'],['activity','Activitat','Actividad'],['theme','Tema','Tema'],['title','Títol','Título'],['source','Contingut','Contenido'],
+['personalise','Com edite el contingut?','¿Cómo edito el contenido?'],['personaliseLead','En lectura, deixa una línia en blanc entre el text i les preguntes. Després, escriu una pregunta per línia com «pregunta | resposta | distractor | distractor». En les altres activitats, seguix la indicació que hi ha baix del camp.','En lectura, deja una línea en blanco entre el texto y las preguntas. Después, escribe una pregunta por línea como «pregunta | respuesta | distractor | distractor». En las otras actividades, sigue la indicación que aparece debajo del campo.'],
+['supports','Suports DUA combinables','Apoyos DUA combinables'],['supportLead','Activa els suports per a la versió adaptada. No canvien els ítems ni la numeració.','Activa los apoyos para la versión adaptada. No cambian los ítems ni la numeración.'],
+['responseMode','Opcions per a respondre','Opciones para responder'],['written','Per escrit','Por escrito'],['choose','Triant una opció','Eligiendo una opción'],['oral','Oralment amb el docent','Oralmente con el docente'],
+['generate','Genera l’activitat','Genera la actividad'],['example','Carrega un exemple','Cargar un ejemplo'],['output','Una activitat, dues versions','Una actividad, dos versiones'],
+['outputLead','La versió comuna i l’adaptada es poden corregir juntes.','La versión común y la adaptada se pueden corregir juntas.'],['common','Comuna','Común'],['adapted','Adaptada','Adaptada'],
+['printWhich','Què vols imprimir?','¿Qué quieres imprimir?'],['both','Comuna i adaptada','Común y adaptada'],['key','Inclou el solucionari','Incluir el solucionario'],['solution','Solucionari i pautes de revisió','Solucionario y pautas de revisión'],['print','Imprimeix o desa en PDF','Imprimir o guardar en PDF'],['start','Obri la pràctica','Abrir la práctica'],['project','Projecta','Proyectar'],
+['useSupports','Aplica els suports','Aplicar los apoyos'],['restart','Torna a començar','Volver a empezar'],['practiceLead','Els resultats només es mostren en esta pestanya.','Los resultados solo se muestran en esta pestaña.'],
+['teacherTitle','Suports i observació a l’aula','Apoyos y observación en el aula'],['teacherLead','Tria els suports amb l’alumnat i revisa si faciliten l’accés i la participació.','Elige los apoyos con el alumnado y comprueba si facilitan el acceso y la participación.'],
+['guidance','Quan pot ajudar cada suport?','¿Cuándo puede ayudar cada apoyo?'],['observation','Banc d’observacions','Banco de observaciones'],['observationLead','Genera un esborrany a partir d’una evidència observada. Revisa’l abans d’usar-lo. No poses noms ni dades personals.','Genera un borrador a partir de una evidencia observada. Revísalo antes de usarlo. No incluyas nombres ni datos personales.'],
+['area','Aspecte','Aspecto'],['progress','Grau d’autonomia observat','Grado de autonomía observado'],['evidence','Evidència concreta (opcional i anònima)','Evidencia concreta (opcional y anónima)'],['makeObs','Genera l’esborrany','Generar borrador'],['copy','Copia el text','Copiar texto'],
+['privacy','Sense comptes, anuncis ni historial. Les activitats i respostes no s’envien ni es desen. No hi introduïsques dades personals.','Sin cuentas, anuncios ni historial. Las actividades y respuestas no se envían ni se guardan. No introduzcas datos personales.'],
+['limits','Eina didàctica, no diagnòstica. L’àudio és opcional i només usa veus locals compatibles del dispositiu.','Herramienta didáctica, no diagnóstica. El audio es opcional y solo usa voces locales compatibles del dispositivo.'],
+['saved','Activitat actualitzada.','Actividad actualizada.'],['loadFirst','Carrega un exemple o escriu el contingut abans de generar.','Carga un ejemplo o escribe el contenido antes de generar.'],['missing','Revisa el format del contingut.','Revisa el formato del contenido.'],['tooMany','El màxim és de 16 ítems per activitat.','El máximo es de 16 ítems por actividad.'],
+['next','Següent','Siguiente'],['prev','Anterior','Anterior'],['check','Comprova','Comprobar'],['listen','Escolta','Escuchar'],['listenText','Escolta el text','Escuchar el texto'],['noVoice','No hi ha una veu local compatible. El docent pot llegir el text en veu alta.','No hay una voz local compatible. El docente puede leer el texto en voz alta.'],
+['voiceFail','No s’ha pogut reproduir. Usa la lectura del docent.','No se ha podido reproducir. Usa la lectura del docente.'],['showModel','Mostra el model','Mostrar el modelo'],['showTeacher','Mostra el text al docent','Mostrar el texto al docente'],['hide','Amaga','Ocultar'],['write','Escriu la teua resposta','Escribe tu respuesta'],['submitOral','Marca com a feta','Marcar como hecha'],
+['empty','Escriu una resposta o tria una opció.','Escribe una respuesta o elige una opción.'],['correct','Correcte.','Correcto.'],['case','Revisa les majúscules.','Revisa las mayúsculas.'],['accents','Revisa els accents o la dièresi.','Revisa las tildes o la diéresis.'],['punct','Revisa la puntuació o l’apòstrof.','Revisa la puntuación o el apóstrofo.'],['review','Compara la resposta amb el model.','Compara la respuesta con el modelo.'],['model','Model','Modelo'],['done','Activitat acabada','Actividad terminada'],['doneCorrect','Ítems correctes dels corregits','Ítems correctos de los corregidos'],['doneOpen','Ítems de revisió amb el docent','Ítems de revisión con el docente'],
+['openReview','Resposta oberta: revisa-la amb la pauta o amb el docent.','Respuesta abierta: revísala con la pauta o con el docente.'],
+['oralReview','Resposta oral: revisió amb el docent, sense micròfon ni gravació.','Respuesta oral: revisión con el docente, sin micrófono ni grabación.'],
+['copied','Copiat.','Copiado.'],['copyManual','Selecciona el text i copia’l.','Selecciona el texto y cópialo.'],
+['readFirst','Llig o escolta el text i respon les preguntes.','Lee o escucha el texto y responde las preguntas.'],
+['wordHint','Una paraula o frase per línia. També pots separar paraules amb comes.','Una palabra o frase por línea. También puedes separar las palabras con comas.'],
+['soundHint','Escriu una paraula per línia o separa-les amb comes. Busca la primera lletra, no el nom del so.','Escribe una palabra por línea o sepáralas con comas. Busca la primera letra, no el nombre del sonido.'],
+['syllHint','Una paraula per línia. Escriu la separació amb guionets, per exemple «pi-lo-ta».','Una palabra por línea. Escribe la separación con guiones, por ejemplo «pe-lo-ta».'],
+['spellHint','Un exercici per línia: «frase amb ___ | resposta correcta | opció alternativa».','Un ejercicio por línea: «frase con ___ | respuesta correcta | opción alternativa».'],
+['readHint','Text, una línia en blanc i les preguntes. Format: «pregunta | resposta | distractor | distractor».','Texto, una línea en blanco y las preguntas. Formato: «pregunta | respuesta | distractor | distractor».'],
+['writeHint','Una consigna per línia. Pots afegir una pauta de revisió després de «|».','Una consigna por línea. Puedes añadir una pauta de revisión después de «|».'],
+['dictHint','Una paraula o frase per línia. En imprimir, el text només apareix al solucionari.','Una palabra o frase por línea. Al imprimir, el texto solo aparece en el solucionario.'],
+['copyPrompt','Llig i copia','Lee y copia'],['soundPrompt','Quina és la primera lletra de','¿Cuál es la primera letra de'],['syllPrompt','Separa en síl·labes','Separa en sílabas'],['dictPrompt','Escolta i escriu l’ítem','Escucha y escribe el ítem'],['guidePrompt','1. Llig o escolta. 2. Respon. 3. Revisa.','1. Lee o escucha. 2. Responde. 3. Revisa.'],
+['writtenGuide','Escriu la resposta.','Escribe la respuesta.'],['oralGuide','També pots respondre oralment amb el docent.','También puedes responder oralmente con el docente.'],
+['noOptions','Este ítem no té opcions preparades; pots escriure o respondre oralment.','Este ítem no tiene opciones preparadas; puedes escribir o responder oralmente.'],
+['projection','Mode projecció','Modo proyección'],['exitProjection','Ix de la projecció','Salir de la proyección'],
+['neutralKey','Revisa si la resposta s’ajusta a la consigna.','Revisa si la respuesta se ajusta a la consigna.'],
+['helpTitle','Què és Lletra a lletra?','¿Qué es Lletra a lletra?'],['helpLead','Una eina de lectoescriptura per a Infantil i Primària, en valencià i castellà. Prepara una activitat comuna i oferix suports flexibles per a accedir-hi, participar i mostrar què s’ha aprés.','Una herramienta de lectoescritura para Infantil y Primaria, en valenciano y castellano. Prepara una actividad común y ofrece apoyos flexibles para acceder, participar y mostrar lo aprendido.']
+].forEach(e=>bilingual(...e));
+
+const modes=[
+ ['copy','Vocabulari i còpia','Vocabulario y copia','wordHint'],
+ ['letters','Lletra inicial','Letra inicial','soundHint'],
+ ['syll','Síl·labes','Sílabas','syllHint'],
+ ['spell','Ortografia i frases','Ortografía y frases','spellHint'],
+ ['read','Lectura i comprensió','Lectura y comprensión','readHint'],
+ ['write','Expressió escrita','Expresión escrita','writeHint'],
+ ['dict','Dictat','Dictado','dictHint']
+];
+const supports=[
+ ['large','rep','Lletra gran','Letra grande','Augmenta la grandària i l’espai de lectura.','Aumenta el tamaño y el espacio de lectura.'],
+ ['spaced','rep','Més espai entre lletres','Más espacio entre letras','Reduïx l’amuntegament visual de les línies.','Reduce el amontonamiento visual de las líneas.'],
+ ['contrast','rep','Contrast alt','Contraste alto','Suprimix el fons decoratiu i reforça el contrast.','Elimina el fondo decorativo y refuerza el contraste.'],
+ ['visual','rep','Suport visual','Apoyo visual','Afig icones quan el contingut conté vocabulari del banc. No substituïx el text.','Añade iconos cuando el contenido incluye vocabulario del banco. No sustituye al texto.'],
+ ['steps','eng','Passos curts','Pasos breves','Mantín la mateixa rutina: llegir o escoltar, respondre i revisar.','Mantén la misma rutina: leer o escuchar, responder y revisar.'],
+ ['focus','eng','Un ítem cada vegada','Un ítem cada vez','En digital amaga les altres preguntes; en paper les separa en blocs.','En digital oculta las otras preguntas; en papel las separa en bloques.'],
+ ['extra','act','Pauta d’escriptura més ampla','Pauta de escritura más amplia','Dona una línia més per a respondre en paper.','Añade una línea para responder en papel.'],
+ ['challenge','eng','Repte opcional','Reto opcional','Proposa ampliar la resposta sense substituir els ítems comuns.','Propone ampliar la respuesta sin sustituir los ítems comunes.']
+];
+const dua=[
+ ['rep','Accés al contingut','Acceso al contenido','Presenta el mateix contingut amb text llegible, suport visual i lectura en veu alta quan estiga disponible.','Presenta el mismo contenido con texto legible, apoyo visual y lectura en voz alta cuando esté disponible.'],
+ ['eng','Participació','Participación','Tria temes pròxims i sostín l’atenció amb una rutina clara, passos curts i reptes opcionals.','Elige temas cercanos y sostiene la atención con una rutina clara, pasos breves y retos opcionales.'],
+ ['act','Acció i expressió','Acción y expresión','Permet escriure, seleccionar una resposta o mostrar el que s’ha aprés oralment amb el docent.','Permite escribir, seleccionar una respuesta o mostrar lo aprendido oralmente con el docente.']
+];
+const levels=[
+ ['i3','Infantil 3 anys','Infantil 3 años'],['i4','Infantil 4 anys','Infantil 4 años'],['i5','Infantil 5 anys','Infantil 5 años'],
+ ['p1','1r de Primària','1.º de Primaria'],['p2','2n de Primària','2.º de Primaria'],['p3','3r de Primària','3.º de Primaria'],['p4','4t de Primària','4.º de Primaria'],['p5','5é de Primària','5.º de Primaria'],['p6','6é de Primària','6.º de Primaria']
+];
+const themes=[
+ ['aula','L’escola','La escuela',['lla-pis|lá-piz|✏️','lli-bre|li-bro|📘','tau-la|me-sa|','lli-bre-ta|cua-der-no|📓','ti-so-res|ti-je-ras|✂️','mo-txi-lla|mo-chi-la|🎒','fi-nes-tra|ven-ta-na|🪟','pis-sa-rra|pi-za-rra|']],
+ ['parc','El parc','El parque',['sol|sol|☀️','flor|flor|🌷','pi-lo-ta|pe-lo-ta|⚽','ar-bre|ár-bol|🌳','fu-lla|ho-ja|🍃','font|fuen-te|⛲','es-qui-rol|ar-di-lla|🐿️','ca-mí|ca-mi-no|']],
+ ['mar','La mar','El mar',['mar|mar|🌊','pei-xet|pe-ce-ci-to|🐟','bar-ca|bar-ca|⛵','plat-ja|pla-ya|🏖️','a-re-na|a-re-na|','pet-xi-na|con-cha|🐚','fa-rol|fa-rol|','ven-tall|a-ba-ni-co|🪭']],
+ ['casa','La casa','La casa',['ca-sa|ca-sa|🏠','por-ta|puer-ta|🚪','got|va-so|🥛','ca-di-ra|si-lla|🪑','cu-lli-ra|cu-cha-ra|🥄','fi-nes-tra|ven-ta-na|🪟','coi-xí|co-jín|','ar-ma-ri|ar-ma-rio|']],
+ ['animals','Animals','Animales',['gat|ga-to|🐈','gos|pe-rro|🐕','o-cell|pá-ja-ro|🐦','a-be-lla|a-be-ja|🐝','pa-pa-llo-na|ma-ri-po-sa|🦋','tor-tu-ga|tor-tu-ga|🐢','gra-no-ta|ra-na|🐸','ca-ra-gol|ca-ra-col|🐌']],
+ ['menjar','El berenar','La merienda',['pa|pan|🍞','po-ma|man-za-na|🍎','pe-ra|pe-ra|🍐','for-mat-ge|que-so|🧀','to-ma-ca|to-ma-te|🍅','car-lo-ta|za-na-ho-ria|🥕','ma-dui-xa|fre-sa|🍓','en-tre-pà|bo-ca-di-llo|🥪']],
+ ['temps','El temps','El tiempo',['sol|sol|☀️','vent|vien-to|💨','nú-vol|nu-be|☁️','plu-ja|llu-via|🌧️','neu|nie-ve|❄️','tron|true-no|⛈️','pa-rai-gües|pa-ra-guas|☂️','tem-pes-ta|tor-men-ta|🌩️']],
+ ['poble','El poble','El pueblo',['pla-ça|pla-za|','car-rer|ca-lle|','forn|hor-no|','mer-cat|mer-ca-do|','bi-bli-o-te-ca|bi-blio-te-ca|📚','cre-u-a-ment|cru-ce|','se-mà-for|se-má-fo-ro|🚦','ca-rre-ra|ca-rre-ra|']]
+];
+const readings={
+ va:[
+ [['La flor del pati','Al pati hi ha una flor groga. Una abella s’acosta a la flor.','De quin color és la flor? | groga | roja | blava','Qui s’acosta? | una abella | un gat | un gos'],['El got d’aigua','Al matí, Laia ompli un got amb aigua. El deixa damunt de la taula.','Què posa dins del got? | aigua | llet | suc','On deixa el got? | damunt de la taula | dins de l’armari | a terra']],
+ [['Un cau menut','Dimarts, el grup va trobar una capsa al jardí. A dins hi havia fulles seques. En lloc d’emportar-se-les, les van deixar a terra perquè els insectes tingueren refugi.','On van trobar la capsa? | al jardí | a la cuina | al gimnàs','Per a què van deixar les fulles a terra? | perquè els insectes tingueren refugi | per a decorar la classe | per a cremar-les','Què hi havia dins de la capsa? | fulles seques | joguets | llavors'],['El dibuix compartit','En començar la pluja, Nora va moure el paper davall del porxe. El seu amic el va subjectar mentre ella acabava de dibuixar. Quan van tornar a classe, el paper estava sec.','On van posar el paper? | davall del porxe | a la pluja | dins de l’aigua','Qui va subjectar el paper? | el seu amic | el conserge | la mestra','Com estava el paper en tornar a classe? | sec | banyat | trencat']],
+ [['Una part del pati','Cada vesprada, el terra del pati acumulava calor. El grup va comparar dos espais: el que tenia arbres i el que només tenia ciment. Després de mesurar la temperatura tres dies seguits, van proposar plantar arbres i tornar a fer les mesures al cap d’un temps.','Quins espais van comparar? | l’espai amb arbres i el de ciment | dues aules | una aula i el menjador','Per què té sentit repetir les mesures? | per a comprovar si el canvi funciona | per a evitar fer comparacions | perquè no van anotar res','Quina acció van proposar? | plantar arbres | tancar el pati | llevar els arbres'],['Una biblioteca més clara','El grup de biblioteca va veure que alguns xiquets tardaven a trobar contes. Van provar etiquetes amb una paraula i un dibuix. Abans d’afegir-les a tots els prestatges, van demanar a dos grups que buscaren el mateix llibre i explicaren què els havia ajudat.','Quin problema volien resoldre? | que costava trobar contes | que faltaven taules | que hi havia massa llum','Per a què van demanar l’opinió dels grups? | per a valorar si les etiquetes ajudaven | per a posar notes | per a canviar el títol dels llibres','Quins dos elements tenien les etiquetes? | una paraula i un dibuix | un mapa i una data | un número i una fotografia']]
+ ],
+ es:[
+ [['La flor del patio','En el patio hay una flor amarilla. Una abeja se acerca a la flor.','¿De qué color es la flor? | amarilla | roja | azul','¿Quién se acerca? | una abeja | un gato | un perro'],['El vaso de agua','Por la mañana, Laia llena un vaso de agua. Lo deja encima de la mesa.','¿Qué pone en el vaso? | agua | leche | zumo','¿Dónde deja el vaso? | encima de la mesa | dentro del armario | en el suelo']],
+ [['Un refugio pequeño','El martes, el grupo encontró una caja en el jardín. Dentro había hojas secas. En vez de llevárselas, las dejaron en el suelo para que los insectos tuvieran refugio.','¿Dónde encontraron la caja? | en el jardín | en la cocina | en el gimnasio','¿Para qué dejaron las hojas en el suelo? | para que los insectos tuvieran refugio | para decorar la clase | para quemarlas','¿Qué había dentro de la caja? | hojas secas | juguetes | semillas'],['El dibujo compartido','Al empezar a llover, Nora movió el papel debajo del porche. Su amigo lo sujetó mientras ella terminaba de dibujar. Cuando volvieron a clase, el papel estaba seco.','¿Dónde pusieron el papel? | debajo del porche | bajo la lluvia | dentro del agua','¿Quién sujetó el papel? | su amigo | el conserje | la maestra','¿Cómo estaba el papel al volver a clase? | seco | mojado | roto']],
+ [['Una parte del patio','Cada tarde, el suelo del patio acumulaba calor. El grupo comparó dos espacios: el que tenía árboles y el que solo tenía cemento. Tras medir la temperatura durante tres días seguidos, propuso plantar árboles y repetir las mediciones pasado un tiempo.','¿Qué espacios compararon? | el espacio con árboles y el de cemento | dos aulas | un aula y el comedor','¿Por qué tiene sentido repetir las mediciones? | para comprobar si el cambio funciona | para evitar comparaciones | porque no anotaron nada','¿Qué propuso el grupo? | plantar árboles | cerrar el patio | quitar los árboles'],['Una biblioteca más clara','El grupo de biblioteca observó que algunos niños tardaban en encontrar cuentos. Probó etiquetas con una palabra y un dibujo. Antes de ponerlas en todas las estanterías, pidió a dos grupos que buscaran el mismo libro y explicaran qué les había ayudado.','¿Qué problema querían resolver? | costaba encontrar cuentos | faltaban mesas | había demasiada luz','¿Para qué pidieron la opinión a los grupos? | para valorar si las etiquetas ayudaban | para poner notas | para cambiar el título de los libros','¿Qué dos elementos tenían las etiquetas? | una palabra y un dibujo | un mapa y una fecha | un número y una fotografía']]
+ ]
+};
+const spelling={
+ va:[['La ___ està oberta. | porta | portta','La ___ fa bona olor. | flor | fllor','El ___ està a la motxilla. | llibre | libre','La ___ roda pel pati. | pilota | pillota'],
+ ['Hui fa molt de ___. | vent | bent','L’___ porta la motxilla. | alumna | alummna','He escrit una carta ___ la meua amiga. | a | ha','La iaia ___ preparat el berenar. | ha | a'],
+ ['El ___ del parc és estret. | camí | cami','He posat el got ___ de la taula. | damunt | d’amunt','La pluja no ens ___ a eixir. | impedeix | impideix','___ no hi ha classe: és festiu. | Demà | Dema','Van prendre una ___ després de llegir el text. | decisió | desició','Cal llegir la ___ amb atenció. | instrucció | instrució']],
+ es:[['La ___ está abierta. | puerta | pueta','La ___ huele bien. | flor | fllor','El ___ está en la mochila. | libro | livro','La ___ rueda por el patio. | pelota | pellota'],
+ ['Hoy hace mucho ___. | viento | biento','Clara ___ preparado la merienda. | ha | a','He escrito una carta ___ mi amiga. | a | ha','El ___ de la puerta es verde. | marco | marcco'],
+ ['El ___ del parque es estrecho. | camino | cammino','El ___ se para en rojo. | semáforo | semaforo','La lluvia no nos ___ salir. | impide | inpide','___ no hay clase: es festivo. | Mañana | Manana','Tomaron una ___ tras leer el texto. | decisión | desición','Lee la ___ con atención. | instrucción | instrución']]
+};
+const writing={
+ va:[
+ ['Fes un dibuix del tema i conta què hi ha. | Anomena almenys un element del dibuix.','Amb ajuda, escriu una paraula del tema. | Revisa la primera lletra amb el docent.'],
+ ['Escriu dues frases sobre el tema. | Usa majúscula al principi i punt al final.','Descriu què fa un personatge. | Digues qui és i què fa.'],
+ ['Escriu un text breu sobre un canvi que milloraria este lloc. | Presenta una proposta i explica per què.','Conta una situació relacionada amb el tema. | Ordena els fets i revisa la puntuació.','Afig una frase final que tanque la idea. | Revisa que la conclusió tinga relació amb el text.']
+ ],
+ es:[
+ ['Haz un dibujo sobre el tema y cuenta qué hay. | Nombra al menos un elemento del dibujo.','Con ayuda, escribe una palabra sobre el tema. | Revisa la primera letra con el docente.'],
+ ['Escribe dos frases sobre el tema. | Usa mayúscula al inicio y punto al final.','Describe qué hace un personaje. | Di quién es y qué hace.'],
+ ['Escribe un texto breve sobre un cambio que mejoraría este lugar. | Presenta una propuesta y explica por qué.','Cuenta una situación relacionada con el tema. | Ordena los hechos y revisa la puntuación.','Añade una frase final que cierre la idea. | Comprueba que la conclusión esté relacionada con el texto.']
+ ]
+};
+const observations=[
+ ['copy','Còpia de paraules','Copia de palabras','copia les paraules mantenint l’ordre de les lletres','copia las palabras manteniendo el orden de las letras','model al costat i revisió lletra a lletra','modelo al lado y revisión letra a letra'],
+ ['letters','Identificació de lletres','Identificación de letras','identifica la lletra inicial de paraules treballades','identifica la letra inicial de las palabras trabajadas','comparació entre dues lletres i suport amb un exemple','comparación entre dos letras y apoyo con un ejemplo'],
+ ['syll','Segmentació sil·làbica','Segmentación silábica','separa les síl·labes de paraules familiars','separa las sílabas de palabras familiares','modelatge oral i una marca per cada síl·laba','modelado oral y una marca por cada sílaba'],
+ ['spell','Ortografia','Ortografía','revisa les convencions ortogràfiques treballades','revisa las convenciones ortográficas trabajadas','una pauta de revisió centrada en un error cada vegada','una pauta de revisión centrada en un error cada vez'],
+ ['read','Comprensió lectora','Comprensión lectora','localitza informació i respon a partir del text','localiza información y responde a partir del texto','relectura d’un fragment i resposta oral abans d’escriure','relectura de un fragmento y respuesta oral antes de escribir'],
+ ['write','Expressió escrita','Expresión escrita','organitza les idees i revisa l’escrit','organiza las ideas y revisa el escrito','guió breu, model i revisió d’una frase cada vegada','guion breve, modelo y revisión de una frase cada vez'],
+ ['dict','Dictat','Dictado','escriu el text dictat i el compara amb el model','escribe el texto dictado y lo compara con el modelo','dictat per fragments i revisió amb el model','dictado por fragmentos y revisión con el modelo']
+];
+const helpSteps=[
+ ['1. Tria el punt de partida','1. Elige el punto de partida','Selecciona idioma, curs i tipus d’activitat. Carrega un exemple o posa el teu contingut.','Selecciona idioma, curso y tipo de actividad. Carga un ejemplo o escribe tu contenido.'],
+ ['2. Combina suports DUA','2. Combina apoyos DUA','Per exemple: usa el text de comprensió del pati, activa lletra gran i passos curts, i permet respondre oralment. La pregunta 1 continua sent la mateixa en les dues fitxes.','Por ejemplo: usa el texto de comprensión del patio, activa letra grande y pasos breves, y permite responder oralmente. La pregunta 1 sigue siendo la misma en ambas fichas.'],
+ ['3. Revisa, imprimeix o projecta','3. Revisa, imprime o proyecta','Compara les versions, imprimeix-les juntes amb el solucionari opcional o obri el mode de projecció. Des del diàleg d’impressió pots desar un PDF.','Compara las versiones, imprímelas juntas con el solucionario opcional o abre el modo de proyección. Desde el diálogo de impresión puedes guardar un PDF.'],
+ ['4. Practica i revisa','4. Practica y revisa','La pràctica digital corregix els ítems amb una resposta tancada. L’expressió escrita i les respostes orals es revisen amb el docent. En el dictat, si no hi ha veu local, llig el text el docent.','La práctica digital corrige los ítems con respuesta cerrada. La expresión escrita y las respuestas orales se revisan con el docente. En el dictado, si no hay voz local, el docente lee el texto.'],
+ ['5. Observa si el suport ajuda','5. Observa si el apoyo ayuda','En el racó docent tens orientacions i un banc d’observacions per preparar un esborrany anònim, no un informe automàtic ni un diagnòstic.','En el rincón docente tienes orientaciones y un banco de observaciones para preparar un borrador anónimo, no un informe automático ni un diagnóstico.']
+];
+
+</script><script>
+'use strict';
+const $=id=>document.getElementById(id);
+let lang='va', view='prepare', activity=null, sheetView='common', step=0, results=[], projection=false, audioToken=0;
+const drafts={}, indexLang=()=>lang==='va'?1:2, t=k=>ui[lang][k]??k, bi=(a,b)=>lang==='va'?a:b;
+const node=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n};
+const button=(text,action,cls='')=>{const b=node('button',text,cls);b.type='button';b.onclick=action;return b};
+const options=(id,rows,requested)=>{const s=$(id), prior=requested??s.value;s.replaceChildren(...rows.map(([k,label])=>{const o=node('option',label);o.value=k;return o}));if(rows.some(r=>r[0]===prior))s.value=prior;return s};
+const checked=k=>document.querySelector('#supports input[data-id="'+k+'"]')?.checked??false;
+let defaults=new Set(['large','steps','visual','focus']), responseDefaults=new Set(['written','choose','oral']);
+const whitespace=s=>s.normalize('NFC').replace(/[’‘]/g,"'").trim().replace(/\s+/g,' ');
+const lo=s=>whitespace(s).toLocaleLowerCase(lang==='va'?'ca':'es');
+const accent=s=>s.normalize('NFD').replace(/\p{M}/gu,'');
+const punct=s=>s.replace(/[.,!?¿¡;:«»"']/g,'');
+const compare=(got,target,mode)=>{
+ let a=whitespace(got),b=whitespace(target);
+ if(mode==='syll'){a=a.replace(/[·\s]+/g,'-').replace(/-+/g,'-');b=b.replace(/\s+/g,'-')}
+ if(['read','letters','syll'].includes(mode)){a=lo(a);b=lo(b)}
+ if(a===b)return [true,'correct'];
+ if(lo(a)===lo(b))return [false,'case'];
+ if(accent(lo(a))===accent(lo(b)))return [false,'accents'];
+ if(punct(lo(a))===punct(lo(b)))return [false,'punct'];
+ return [false,'review'];
+};
+function labelCheck(id,caption,yes){const l=node('label');const c=node('input');c.type='checkbox';c.dataset.id=id;c.checked=yes;l.append(c,node('span',caption));return l}
+const band=id=>id.startsWith('i')?0:(Number(id[1])<=2?1:2);
+function themesFor(mode,course){if(mode==='read')return readings[lang][band(course)].map((r,i)=>['r'+i,r[0]]);return themes.map(x=>[x[0],x[indexLang()]])}
+const currentMode=()=>modes.find(x=>x[0]===$('mode').value)||modes[0];
+function refreshThemes(requested){options('theme',themesFor($('mode').value,$('course').value),requested);$('hint').textContent=t(currentMode()[3]);}
+function picture(text){const words=text.toLocaleLowerCase(lang==='va'?'ca':'es').match(/\p{L}+/gu)||[], map=new Map(themes.flatMap(x=>x[3].map(w=>{const a=w.split('|');return [a[indexLang()-1].replace(/-/g,''),a[2]]})));return [...new Set(words.map(w=>map.get(w)).filter(Boolean))].slice(0,2).join(' ')}
+function setStatus(id,msg,cls=''){const e=$(id);e.className='status '+cls;e.textContent=msg;}
+function makeExample(){
+ const m=$('mode').value,c=$('course').value,b=band(c),th=themes.find(x=>x[0]===$('theme').value)||themes[0];let title=th[indexLang()],src;
+ const words=th[3].slice(0,b===0?4:b===1?6:8).map(x=>x.split('|')[indexLang()-1]);
+ if(m==='read'){const r=readings[lang][b][Number($('theme').value.slice(1))||0];title=r[0];src=r[1]+'\n\n'+r.slice(2).join('\n')}
+ else if(m==='spell'){title=t('activity')+' · '+currentMode()[indexLang()];src=spelling[lang][b].join('\n')}
+ else if(m==='write'){title=th[indexLang()]+' · '+currentMode()[indexLang()];src=writing[lang][b].join('\n')}
+ else if(m==='syll'){src=words.join('\n')}
+ else if(m==='dict'&&b===2){src=readings[lang][2][$('theme').selectedIndex%readings[lang][2].length][1].match(/[^.!?]+[.!?]?/g).map(s=>s.trim()).filter(Boolean).join('\n')}
+ else src=words.map(w=>w.replace(/-/g,'')).join('\n');
+ $('title').value=title;$('source').value=src;build();setStatus('builderStatus','');
+}
+function rotate(a,n){if(a.length<2)return a;const p=(n+1)%a.length;return a.slice(p).concat(a.slice(0,p))}
+function readInput(mode,s){
+ let passages='',rows=[];
+ if(mode==='read'){
+  const pos=s.lastIndexOf('\n\n');if(pos<1)return null;
+  passages=s.slice(0,pos).trim();rows=s.slice(pos).trim().split('\n').filter(x=>x.trim()).map(x=>x.split('|').map(z=>z.trim()));
+  if(!passages||!rows.length||rows.some(r=>!r[0]||!r[1]))return null;
+ } else {
+  const re=['copy','letters'].includes(mode)?/[\n,;]+/:/\n+/;
+  rows=s.split(re).map(x=>x.trim()).filter(Boolean).map(x=>['write','spell'].includes(mode)?x.split('|').map(z=>z.trim()):[x]);
+  if(!rows.length||mode==='spell'&&rows.some(r=>!r[0].includes('___')||!r[1]))return null;
+ }
+ if(rows.length>16)return 'many';
+ if(rows.some(r=>r.some(x=>x.length>330)||!r[0]))return null;
+ const items=rows.map((r,i)=>{
+  let prompt=r[0],answer='',opts=[],hint='',speech='';
+  if (mode==='copy'){answer=r[0];prompt=t('copyPrompt')+': '+r[0];speech=r[0]}
+  if (mode==='letters'){const initial=r[0].match(/\p{L}/u)?.[0];if(!initial)return null;answer=initial.toLocaleLowerCase();prompt=t('soundPrompt')+' «'+r[0]+'»?';speech=r[0];opts=[answer,...Array.from('maslptbf').filter(x=>x!==answer).slice(i%4,i%4+2)];}
+  if (mode==='syll'){answer=r[0].replace(/[·\s]+/g,'-');const word=answer.replace(/-/g,'');prompt=t('syllPrompt')+': '+word;speech=word;if(answer.includes('-'))opts=[answer,word,word+'-'];}
+  if(mode==='spell'||mode==='read'){answer=r[1];opts=[...new Set(r.slice(1).filter(Boolean))];if(opts.length<2)opts=[];speech=mode==='spell'?'':prompt}
+  if(mode==='write'){hint=r[1]||t('neutralKey')}
+  if(mode==='dict'){answer=r[0];speech=r[0];prompt=t('dictPrompt')+' '+(i+1)+'.'}
+  return {prompt,answer,options:rotate(opts,i),hint,speech};
+ });
+ return items.some(x=>!x)?null:{passages,items};
+}
+function activeSupports(){return new Set(supports.map(s=>s[0]).filter(checked))}
+function responseModes(){return [...document.querySelectorAll('#responseList input:checked')].map(e=>e.dataset.id)}
+function build(){
+ const mode=$('mode').value,s=$('source').value.trim().replace(/\r\n/g,'\n').replace(/\n[ \t]*\n/g,'\n\n');
+ if(!s){setStatus('builderStatus',t('loadFirst'),'error');return false}
+ const parsed=readInput(mode,s);
+ if(!parsed||parsed==='many'){setStatus('builderStatus',t(parsed==='many'?'tooMany':'missing'),'error');return false}
+ const allowed=responseModes();if(!allowed.length)allowed.push('written');
+ activity={...parsed,mode,course:$('course').value,title:$('title').value.trim()||levels.find(x=>x[0]===$('course').value)[indexLang()],supports:activeSupports(),response:allowed};
+ redrawSheets();resetPractice();setStatus('builderStatus',t('saved'),'good');return true;
+}
+function sheetClass(use){return ['sheet',...['large','spaced','contrast','steps'].filter(s=>use.has(s))].join(' ')}
+function addPrompt(parent,item,use,mode){
+ const p=node('div','', 'model');
+ if(use.has('visual')&&mode!=='dict'){const ico=picture(item.prompt);if(ico){const span=node('span',ico,'pic');span.setAttribute('aria-hidden','true');p.append(span)}}
+ p.append(node('span',item.prompt));parent.append(p);
+}
+function displaySheet(target,adapted){
+ const a=activity,use=adapted?a.supports:new Set();target.className=sheetClass(use);
+ const m=modes.find(x=>x[0]===a.mode)[indexLang()];
+ const hd=node('header');hd.append(node('h3',a.title),node('p',levels.find(x=>x[0]===a.course)[indexLang()]+' · '+m+' · '+t(adapted?'adapted':'common'),'muted'));
+ target.replaceChildren(hd);
+ if(a.passages)target.append(node('p',a.passages,'sourceBlock'));
+ if(use.has('steps'))target.append(node('p',t('guidePrompt'),'item-note'));
+ else if(a.mode==='read')target.append(node('p',t('readFirst'),'item-note'));
+ const ol=node('ol');for(const item of a.items){const li=node('li');addPrompt(li,item,use,a.mode);
+ if(adapted&&a.response.includes('choose')&&item.options.length){const choices=node('div','','choices');for(const k of item.options)choices.append(node('span','□ '+k));li.append(choices)}
+ if(item.hint&&adapted)li.append(node('span',item.hint,'item-note'));
+ if(adapted&&a.response.includes('oral')&&!a.response.includes('written'))li.append(node('span',t('oralGuide'),'item-note'));
+ const lines=(adapted&&a.response.includes('oral')&&!a.response.includes('written'))?0:(a.mode==='write'?3:1)+(use.has('extra')?1:0);
+ for(let j=0;j<lines;j++)li.append(node('div','','writing-line'));
+ if(use.has('focus'))li.classList.add('stepTask');ol.append(li)}
+ target.append(ol);
+ if(use.has('challenge')&&a.mode!=='dict')target.append(node('p',bi('Repte opcional: explica com ho has fet o posa un exemple nou.','Reto opcional: explica cómo lo has hecho o pon un ejemplo nuevo.'),'sourceBlock'));
+}
+function redrawSheets(){
+ displaySheet($('common'),false);displaySheet($('adapted'),true);
+ const key=$('key'),ol=node('ol');for(const item of activity.items)ol.append(node('li',item.answer||item.hint||t('neutralKey')));
+ key.replaceChildren(node('h3',t('solution')+' · '+activity.title),ol);selectSheet(sheetView);
+}
+function selectSheet(id){sheetView=id;for(const k of ['common','adapted'])$(k).hidden=k!==id;document.querySelectorAll('[data-sheet]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.sheet===id)))}
+function switchView(name){
+ if(name!=='practice'){stopAudio();projection=false}
+ view=name;for(const k of ['prepare','practice','teacher','help'])$(k).hidden=k!==name;
+ document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.view===name)));
+ if(name==='practice')renderPractice();
+}
+function stopAudio(){audioToken++;if('speechSynthesis' in window)speechSynthesis.cancel()}
+function localVoice(){
+ if(!('speechSynthesis' in window))return null;
+ const exp=lang==='va'?/^(ca|valencia)(-|_|$)/i:/^es(-|_|$)/i;
+ const v=speechSynthesis.getVoices().filter(v=>v.localService&&exp.test(v.lang));
+ return (lang==='va'?v.find(x=>/valenc/i.test(x.name+' '+x.lang)):v.find(x=>/[-_]ES$/i.test(x.lang)))||v[0]||null;
+}
+function listen(s,status){
+ const v=localVoice();if(!v){status.textContent=t('noVoice');return}
+ stopAudio();const now=audioToken,u=new SpeechSynthesisUtterance(s);u.voice=v;u.lang=v.lang;u.rate=.8;
+ u.onerror=e=>{if(now===audioToken&&!['canceled','interrupted'].includes(e.error))status.textContent=t('voiceFail')};speechSynthesis.speak(u);
+}
+function resetPractice(){step=0;results=[];stopAudio();if(view==='practice')renderPractice();}
+function responseLabel(k){return t({written:'written',choose:'choose',oral:'oral'}[k])}
+function renderPractice(){
+ const target=$('practiceCanvas');target.replaceChildren();if(!activity)return;
+ const a=activity, adapted=$('digitalSupports').checked,use=adapted?a.supports:new Set(), item=a.items[step],done=!item;
+ $('practiceIntro').textContent=t('practiceLead');target.className='practice '+sheetClass(use).replace(/^sheet/,'')+(projection?' present':'');
+ if(done){const assessed=results.filter(x=>x.ok!==null),good=assessed.filter(x=>x.ok).length;target.append(node('h3',t('done')),node('p',t('doneCorrect')+': '+good+' / '+assessed.length+'.'),node('p',t('doneOpen')+': '+(results.length-assessed.length)+'.'));return}
+ const progress=node('p',''+(step+1)+' / '+a.items.length,'progress');progress.setAttribute('aria-label',bi('Ítem','Ítem')+' '+progress.textContent);target.append(progress);
+ if(projection)target.append(button(t('exitProjection'),()=>{projection=false;renderPractice()}));
+ if(use.has('steps'))target.append(node('p',t('guidePrompt'),'muted'));
+ const audioMsg=node('p','','status muted');audioMsg.setAttribute('role','status');
+ if(a.passages){
+  const passage=node('p',a.passages,'sourceBlock');target.append(passage);
+  target.append(button(t('listenText'),()=>listen(a.passages,audioMsg)));
+ }
+ if(!use.has('focus')&&a.mode!=='dict'&&a.items.length>1){
+  const d=node('details','','tip');d.append(node('summary',bi('Veure totes les consignes','Ver todas las consignas')));const ol=node('ol');for(const it of a.items)ol.append(node('li',it.prompt));d.append(ol);target.append(d);
+ }
+ const form=node('form','','task');addPrompt(form,item,use,a.mode);
+ const open=item.answer==='',available=adapted?[...a.response]:['written'];
+ if(!item.options.length){const q=available.indexOf('choose');if(q>=0)available.splice(q,1)}
+ if(!available.length)available.push('written');
+ let method=available[0];const saved=results[step];if(saved&&available.includes(saved.method))method=saved.method;
+ const audio=node('div','','actions');
+ if(item.speech)audio.append(button(t('listen'),()=>listen(item.speech,audioMsg)));
+ if(a.mode==='dict'){const text=node('p',item.answer,'sourceBlock');text.hidden=true;audio.append(button(t('showTeacher'),e=>{text.hidden=!text.hidden;e.currentTarget.textContent=t(text.hidden?'showTeacher':'hide')}));form.append(audio,text);}
+ else if(item.speech)form.append(audio);
+ if(a.passages||item.speech)form.append(audioMsg);
+ if(adapted&&a.response.includes('choose')&&!item.options.length)form.append(node('p',t('noOptions'),'muted'));
+ const controls=node('div'),responseArea=node('div');const feedback=node('p','','status hidden-feedback');feedback.setAttribute('role','status');
+ if(available.length>1){const f=node('fieldset');f.append(node('legend',t('responseMode')));const ch=node('div','','chips');
+  for(const k of available){const l=node('label'),r=node('input');r.type='radio';r.name='method';r.value=k;r.checked=method===k;r.onchange=()=>{method=k;renderResponse()};l.append(r,node('span',responseLabel(k)));ch.append(l)}
+  f.append(ch);controls.append(f);}
+ const row=node('div','','actions'),verify=node('button',t(method==='oral'?'submitOral':'check'),'primary');verify.type='submit';const next=button(t('next'),()=>{step++;stopAudio();renderPractice()});next.disabled=!saved;
+ if(step>0)row.append(button(t('prev'),()=>{step--;stopAudio();renderPractice()}));row.append(verify,next);
+ let input, selected;
+ function renderResponse(){
+  responseArea.replaceChildren();selected='';input=null;verify.textContent=t(method==='oral'?'submitOral':'check');verify.disabled=!!saved;
+  if(method==='oral'){responseArea.append(node('p',t('oralReview'),'muted'));return}
+  if(method==='choose'){const fs=node('fieldset');fs.append(node('legend',t('choose')));const group=node('div','','chips');for(const op of item.options){const l=node('label'),r=node('input');r.type='radio';r.name='answer';r.value=op;r.disabled=!!saved;r.checked=!!saved&&saved.got===op;r.onchange=()=>selected=op;l.append(r,node('span',op));group.append(l)}fs.append(group);responseArea.append(fs);return}
+  const l=node('label',t('write'));input=node(open?'textarea':'input');if(!open)input.type='text';input.id='practiceAnswer';l.htmlFor=input.id;input.autocomplete='off';input.spellcheck=false;input.maxLength=1000;input.setAttribute('autocapitalize','off');input.value=saved?.got||'';input.readOnly=!!saved;responseArea.append(l,input);
+ }
+ function showResult(result){feedback.className='status '+(result.ok===null?'':result.ok?'good':'error');feedback.textContent=result.ok===null?result.message+(item.hint?' '+item.hint:''):result.message+(result.ok?'':' '+t('model')+': '+item.answer);}
+ form.append(controls,responseArea,row,feedback);renderResponse();if(saved){showResult(saved);for(const r of form.querySelectorAll('input[name=method]'))r.disabled=true}
+ form.onsubmit=e=>{e.preventDefault();if(saved||results[step])return;const got=method==='choose'?selected:method==='written'?input.value.trim():'';
+  if(method!=='oral'&&!got){setLocalFeedback(t('empty'));return}
+  let r;if(open||method==='oral')r={ok:null,message:t(method==='oral'?'oralReview':'openReview')};else{const [ok,msg]=compare(got,item.answer,a.mode);r={ok,message:t(msg)}}
+  r.method=method;r.got=got;results[step]=r;stopAudio();renderPractice();const nx=[...$('practiceCanvas').querySelectorAll('button')].find(x=>x.textContent===t('next'));nx?.focus();
+ };
+ function setLocalFeedback(msg){feedback.textContent=msg;feedback.className='status error'}
+ target.append(form);
+}
+function renderTeacher(){
+ $('duaCards').replaceChildren(...dua.map(r=>{const n=node('div');n.append(node('h3',r[indexLang()]),node('p',r[lang==='va'?3:4]));return n}));
+ $('guidance').replaceChildren(...supports.map(r=>{const n=node('details','','guide');n.append(node('summary',r[indexLang()+1]),node('p',r[lang==='va'?4:5]));return n}));
+ options('obsArea',observations.map(r=>[r[0],r[indexLang()]]));options('obsLevel',[['auto',bi('Amb autonomia','Con autonomía')],['some',bi('Amb suport puntual','Con apoyo puntual')],['guided',bi('Amb suport sostingut','Con apoyo sostenido')]]);
+}
+function buildObservation(){
+ const r=observations.find(x=>x[0]===$('obsArea').value);const level=$('obsLevel').value,ev=$('obsEvidence').value.trim(),va=lang==='va',verb=r[va?3:4],support=r[va?5:6];
+ const how={auto:bi('Amb autonomia, ','Con autonomía, '),some:bi('Amb suport puntual, ','Con apoyo puntual, '),guided:bi('Amb suport sostingut, ','Con apoyo sostenido, ')};
+ $('obsText').value=how[level]+verb+'.'+(ev?'\n'+bi('Evidència observada: ','Evidencia observada: ')+ev:'')+'\n'+bi('Per continuar treballant-ho, es pot provar: ','Para seguir trabajándolo, se puede probar: ')+support+'.';
+ $('copyObs').disabled=false;setStatus('obsStatus','');
+}
+async function clipObservation(){try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText($('obsText').value);setStatus('obsStatus',t('copied'),'good')}catch{$('obsText').focus();$('obsText').select();setStatus('obsStatus',t('copyManual'))}}
+function renderHelp(){
+ $('helpSteps').replaceChildren(...helpSteps.map(s=>{const d=node('div','','tip');d.append(node('h3',s[lang==='va'?0:1]),node('p',s[lang==='va'?2:3]));return d}));
+ $('tryHelp').textContent=bi('Prova l’exemple de lectura del pati','Probar el ejemplo de lectura del patio');
+}
+function remember(){drafts[lang]={course:$('course').value,mode:$('mode').value,theme:$('theme').value,title:$('title').value,source:$('source').value}}
+function renderLanguage(){
+ document.documentElement.lang=lang==='va'?'ca-valencia':'es';
+ $('nav').setAttribute('aria-label',bi('Seccions','Secciones'));$('languages').setAttribute('aria-label',bi('Idioma','Idioma'));
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+ const draft=drafts[lang];
+ options('course',levels.map(x=>[x[0],x[indexLang()]]),draft?.course||'p1');
+ options('mode',modes.map(x=>[x[0],x[indexLang()]]),draft?.mode||'read');
+ refreshThemes(draft?.theme);
+ options('printWhich',[['both',t('both')],['common',t('common')],['adapted',t('adapted')]]);
+ $('supportList').replaceChildren(...dua.map(row=>{const d=node('div','','chip-section'),c=node('div','','chips');for(const r of supports.filter(s=>s[1]===row[0]))c.append(labelCheck(r[0],r[indexLang()+1],defaults.has(r[0])));d.append(node('span',row[indexLang()]),c);return d}));
+ $('responseList').replaceChildren(...['written','choose','oral'].map(k=>labelCheck(k,t(k),responseDefaults.has(k))));
+ $('obsEvidence').value='';$('obsText').value='';$('copyObs').disabled=true;setStatus('obsStatus','');
+ renderTeacher();renderHelp();
+ if(draft){$('title').value=draft.title;$('source').value=draft.source;if(!build()){makeExample();$('title').value=draft.title;$('source').value=draft.source;setStatus('builderStatus',t('missing'),'error')}}
+ else makeExample();
+ switchView(view);
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{if(b.dataset.lang===lang)return;remember();defaults=activeSupports();responseDefaults=new Set(responseModes());stopAudio();lang=b.dataset.lang;renderLanguage()});
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+document.querySelectorAll('[data-sheet]').forEach(b=>b.onclick=()=>selectSheet(b.dataset.sheet));
+$('course').onchange=()=>refreshThemes();$('mode').onchange=()=>refreshThemes();$('builder').onsubmit=e=>{e.preventDefault();build()};
+$('example').onclick=makeExample;$('start').onclick=()=>switchView('practice');$('project').onclick=()=>{switchView('practice');projection=true;renderPractice();$('practiceTitle').scrollIntoView({block:'start'})};
+$('digitalSupports').onchange=()=>{stopAudio();renderPractice()};$('restart').onclick=()=>resetPractice();
+$('makeObs').onclick=buildObservation;$('copyObs').onclick=clipObservation;
+$('tryHelp').onclick=()=>{$('course').value='p1';$('mode').value='read';refreshThemes('r0');makeExample();switchView('prepare');$('createTitle').scrollIntoView({block:'start'})};
+function setupPrint(){
+ for(const id of ['common','adapted'])$(id).classList.toggle('print-page',$('printWhich').value==='both'||$('printWhich').value===id);
+ $('key').classList.toggle('print-page',$('includeKey').checked);document.body.classList.add('print-mode');
+}
+$('print').onclick=()=>{setupPrint();window.print()};window.addEventListener('beforeprint',setupPrint);window.addEventListener('afterprint',()=>document.body.classList.remove('print-mode'));
+renderLanguage();
+
+</script>
+</body></html>
