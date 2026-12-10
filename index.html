@@ -2,12 +2,12 @@
 <html lang="ca-valencia">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Prepara activitats de lectoescriptura, combina suports DUA i practica en valencià o castellà.">
-<title>Lletra a lletra · Orienta’t</title><style>
+<title>Lletra a lletra · Orienta’t</title><link rel="icon" type="image/svg+xml" href="favicon.svg?v=1"><style>
 :root{color-scheme:light;--text:#30192a;--sub:#644759;--mag:#a01660;--dark:#511335;--card:#fff;--line:#e6c6d6;--soft:#ffedf5;--bg:#fff8fb;--paper:#fffdfd;--green:#1d603b;--red:#9c1c32}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.53 system-ui,sans-serif}
 .wrap{max-width:1180px;margin:auto;padding:20px}.skip{position:absolute;top:-150px;background:white;padding:10px;color:var(--dark)}.skip:focus{top:0;z-index:3}
 header{background:#59123b;color:white;border-bottom:5px solid #ee9bc7}.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;padding-block:28px}.hero h1{font-size:clamp(2.4rem,7vw,4.35rem);letter-spacing:-.04em;margin-block:0 .2em;line-height:1}.hero-copy{max-width:62ch;color:#ffe9f3}.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.81rem;font-weight:780}p,h2,h3{margin:0 0 .58em}h2{font-size:1.55rem;line-height:1.2}h3{font-size:1.18rem;line-height:1.27}.language,.nav,.actions,.fields,.chips{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.language{padding-top:4px}.nav{margin:2px 0 16px}.actions{margin:12px 0}.fields{align-items:flex-end;margin-bottom:9px}.fields>*{flex:1;min-width:134px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
-.panel{padding:clamp(14px,3vw,25px);background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 9px 23px #6219420a}.stamp{display:inline-block;margin-bottom:9px;padding:3px 9px;background:var(--soft);color:#741b49;border-radius:20px;font-size:.81rem;font-weight:780}.muted,footer{font-size:.92rem;color:var(--sub)}.status{min-height:1.5em;margin:9px 0 0}.status.error,.err{color:var(--red)}.status.good,.ok{color:var(--green)}.inline{display:inline-flex;align-items:center;gap:7px;max-width:100%}
+.panel{padding:clamp(14px,3vw,25px);background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 9px 23px #6219420a}.stamp{display:inline-block;margin-bottom:9px;padding:3px 9px;background:var(--soft);color:#741b49;border-radius:20px;font-size:.81rem;font-weight:780}.muted,footer{font-size:.92rem;color:var(--sub)}.footer-signature{text-align:center;border-top:1px solid var(--line);margin:1rem 0 0;padding:1.55rem 0 .45rem;font-weight:800;font-size:1.08rem;color:var(--ink,#32142b)}.audio-status:empty{display:none}.audio-status{margin:.5rem 0 .75rem}.status{min-height:1.5em;margin:9px 0 0}.status.error,.err{color:var(--red)}.status.good,.ok{color:var(--green)}.inline{display:inline-flex;align-items:center;gap:7px;max-width:100%}
 button{color:#68163f;background:var(--soft);border:1px solid #c786ab;padding:8px 13px;border-radius:12px;font:inherit;font-weight:730;min-height:44px;cursor:pointer}button[aria-pressed=true],button.primary{color:white;background:var(--mag);border-color:var(--mag)}button:hover:not(:disabled){filter:brightness(.94)}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #82205d;outline-offset:3px}input,textarea,select{font:inherit;color:inherit}input[type=checkbox],input[type=radio]{accent-color:var(--mag);min-width:1.1rem;height:1.1rem}select,textarea,input[type=text]{width:100%;border:1px solid #bb8aa8;border-radius:11px;background:white;padding:9px 10px}textarea{resize:vertical;min-height:5rem}label,legend{font-weight:720}label>select,label>input[type=text]{display:block;margin-top:3px}fieldset{border:0;padding:0;margin:13px 0}.chips label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--soft);padding:4px 8px;border-radius:9px;font-size:.92rem}.chip-section{margin:6px 0}.chip-section>span{display:block;color:var(--sub);font-weight:720;font-size:.86rem}.tip,details.guide{background:#fffafc;border:1px solid #efd6e4;border-radius:12px;padding:8px 10px;margin:6px 0}summary{cursor:pointer;font-weight:700}details p{margin:7px 0 2px}
 .sheet{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);overflow-wrap:anywhere}.sheet header{background:none;color:inherit;border:0}.sheet p{white-space:pre-wrap}.sheet li{margin-block:10px;break-inside:avoid}.sheet ol{padding-inline-start:1.8rem}.item-note{font-size:.85em;color:var(--sub);display:block}.writing-line{height:1.55em;border-bottom:1px solid currentColor}.sheet .model{font-weight:700}.sourceBlock{padding:10px 12px;border-left:4px solid #c6649a;margin:13px 0;background:#fff0f8}.large{font-size:1.28em;line-height:1.6}.spaced{letter-spacing:.035em;word-spacing:.12em;line-height:1.75}.contrast{background:white;color:black;border-color:black}.contrast .muted,.contrast .item-note{color:#262626}.steps li,.stepTask{border:1px solid var(--line);border-radius:11px;padding:9px 9px 9px 6px}.coverNext li:not(.revealed){opacity:.42}.pic{display:inline-block;margin-inline-end:.4em;font-size:1.42em;line-height:1;vertical-align:middle}.choices{display:flex;flex-wrap:wrap;gap:8px;margin-block:8px}.choices>span{background:#faedf5;padding:3px 8px;border-radius:7px;display:inline-block}.practice{max-width:800px}.task{padding:13px;border:1px solid var(--line);border-radius:13px;overflow-wrap:anywhere}.progress{font-variant-numeric:tabular-nums;font-weight:700;color:var(--sub)}.title-row{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap}.dua-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:13px 0}.dua-cards>div{background:var(--soft);border-radius:14px;padding:12px}.teacher-layout{margin-top:20px}.hidden-feedback:empty{display:none}.present .task{font-size:clamp(1.4rem,4vw,2.4rem)}
 @media(max-width:760px){.layout,.dua-cards{grid-template-columns:1fr}.wrap{padding:13px}.panel{border-radius:16px}button{padding-inline:10px}}
@@ -15,17 +15,26 @@ button{color:#68163f;background:var(--soft);border:1px solid #c786ab;padding:8px
 @media print{body{background:white;color:black}body>header,body>footer,.skip,#nav,.noprint,#prepare .layout>.panel:first-child,#sheetHead,#practice,#teacher{display:none!important} #prepare{display:block!important}main,.panel,.sheet{border:0;margin:0;padding:0;max-width:none;box-shadow:none;background:white}.wrap{padding:0}.layout{display:block}.sheet .sourceBlock,.choices>span{background:none}.sheet li{margin-block:11px}.sheet.large{font-size:16pt}.steps li{border-color:#999}.print-mode #sheets>article{display:none!important}.print-mode #sheets>article.print-page{display:block!important}.print-mode #sheets>article.print-page+.print-page,.print-mode #key.print-page{break-before:page}.sheet .writing-line{height:1.8em}}
 @media(max-width:440px){.fields>*{min-width:100%}.fields{gap:7px}.actions>label:not(.inline){width:100%}}
 
+.app-title{display:flex;align-items:center;gap:clamp(.65rem,2vw,1.15rem)}.brand-icon{width:clamp(2.6rem,6vw,4rem);height:auto;flex:none;outline:1px solid #ffc8e6;border-radius:24%}.app-title span{min-width:0}
+.launch-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch;margin:8px 0 24px}
+.launch-nav .launch-card{min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;align-items:center;text-align:start;gap:12px;padding:13px 12px;min-height:84px;background:#fff;border:1px solid #e8c1d5;border-radius:16px;box-shadow:0 3px 8px #7013490a;color:#62113e;white-space:normal}
+.launch-nav .launch-card:hover:not([aria-pressed=true]){background:#fff0f8;border-color:#bc4b83}
+.launch-nav .launch-card[aria-pressed=true]{color:white;background:#981052;border-color:#981052;box-shadow:0 5px 13px #98105230}
+.launch-icon{width:39px;height:39px;display:grid;place-items:center;background:#fbe2ef;border-radius:11px;color:#8f164f}.launch-icon svg{width:23px;height:23px}.launch-card[aria-pressed=true] .launch-icon{background:#fff1f8}
+.launch-copy{min-width:0;overflow-wrap:anywhere;line-height:1.2}.launch-copy strong{display:block;font-size:1rem}.launch-copy small{display:block;font-size:.81rem;font-weight:500;line-height:1.3;margin-top:.32rem;color:#704259}.launch-card[aria-pressed=true] small{color:#fff1f8}
+@media(max-width:890px){.launch-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.launch-nav{gap:8px;margin-bottom:16px}.launch-nav .launch-card{grid-template-columns:1fr;gap:7px;min-height:107px;padding:10px}.launch-icon{width:32px;height:32px}.launch-icon svg{width:19px;height:19px}.launch-copy strong{font-size:.92rem}.launch-copy small{font-size:.75rem}}
 </style></head>
 <body>
 <a class="skip" href="#main" data-t="skip"></a>
-<header><div class="wrap hero"><div><p class="eyebrow" data-t="brand"></p><h1>Lletra a lletra</h1><p class="hero-copy" data-t="tag"></p></div>
+<header><div class="wrap hero"><div><p class="eyebrow" data-t="brand"></p><h1 class="app-title"><img class="brand-icon" src="favicon.svg?v=1" width="64" height="64" alt=""><span>Lletra a lletra</span></h1><p class="hero-copy" data-t="tag"></p></div>
 <div class="language" id="languages" role="group"><button type="button" lang="ca-valencia" data-lang="va">Valencià</button><button type="button" lang="es" data-lang="es">Castellano</button></div></div></header>
 <main id="main" class="wrap">
-<nav class="nav" id="nav" aria-label="Seccions">
-<button type="button" data-view="prepare"><span aria-hidden="true">▤</span> <span data-t="prepare"></span></button>
-<button type="button" data-view="practice"><span aria-hidden="true">✎</span> <span data-t="practice"></span></button>
-<button type="button" data-view="teacher"><span aria-hidden="true">◇</span> <span data-t="teacher"></span></button>
-<button type="button" data-view="help"><span aria-hidden="true">?</span> <span data-t="help"></span></button>
+<nav class="nav launch-nav" id="nav" aria-label="Seccions">
+<button type="button" class="launch-card" data-view="prepare"><span class="launch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7m-7 4h7m-7 4H13"/></svg></span><span class="launch-copy"><strong data-t="prepare"></strong><small data-t="navPrepare"></small></span></button>
+<button type="button" class="launch-card" data-view="practice"><span class="launch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 18 2.1-5.3L16 4.8a2.1 2.1 0 0 1 3 3l-8 7.9L6 18Zm8.5-11.7 3 3M5 21h14"/></svg></span><span class="launch-copy"><strong data-t="practice"></strong><small data-t="navPractice"></small></span></button>
+<button type="button" class="launch-card" data-view="teacher"><span class="launch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9m0 0 9-5 9 5-9 5-9-5Zm4 2.4v5c3 2.6 7 2.6 10 0v-5M21 9v6"/></svg></span><span class="launch-copy"><strong data-t="teacher"></strong><small data-t="navTeacher"></small></span></button>
+<button type="button" class="launch-card" data-view="help"><span class="launch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.2a2.3 2.3 0 1 1 3.2 2.1c-.7.4-1 1.1-1 1.7m0 2.8h.01"/></svg></span><span class="launch-copy"><strong data-t="help"></strong><small data-t="navHelp"></small></span></button>
 </nav>
 <div id="prepare">
 <div class="layout">
@@ -63,13 +72,13 @@ button{color:#68163f;background:var(--soft);border:1px solid #c786ab;padding:8px
 </section>
 <section id="help" class="panel" hidden><span class="stamp" data-t="help"></span><h2 data-t="helpTitle"></h2><p data-t="helpLead"></p><div id="helpSteps"></div><div class="actions"><button type="button" class="primary" id="tryHelp"></button></div></section>
 </main>
-<footer class="wrap"><p data-t="privacy"></p><p data-t="limits"></p></footer>
+<footer class="wrap"><p data-t="privacy"></p><p data-t="limits"></p><p class="footer-signature">MCR® · <span data-t="signatureRole">Orientació educativa</span></p></footer>
 <script>
 'use strict';
 const ui={va:{},es:{}};
 const bilingual=(k,va,es)=>{ui.va[k]=va;ui.es[k]=es};
 [
-['skip','Ves al contingut','Ir al contenido'],['brand','Una eina d’Orienta’t','Una herramienta de Orienta’t'],['tag','Llegir, escriure i participar amb una mateixa activitat i els suports que cadascú necessita.','Leer, escribir y participar con una misma actividad y los apoyos que cada cual necesita.'],
+['navPrepare','Crea, adapta i imprimix','Crea, adapta e imprime'],['navPractice','Fes l’activitat en pantalla','Haz la actividad en pantalla'],['navTeacher','Orientacions i observacions','Orientaciones y observaciones'],['navHelp','Comença amb un exemple','Empieza con un ejemplo'],['signatureRole','Orientació educativa','Orientación educativa'],['audioLoading','Preparant la veu…','Preparando la voz…'],['audioPlaying','Reproduint el text…','Reproduciendo el texto…'],['skip','Ves al contingut','Ir al contenido'],['brand','Una eina d’Orienta’t','Una herramienta de Orienta’t'],['tag','Llegir, escriure i participar amb una mateixa activitat i els suports que cadascú necessita.','Leer, escribir y participar con una misma actividad y los apoyos que cada cual necesita.'],
 ['prepare','Prepara fitxes','Prepara fichas'],['practice','Practica','Practica'],['teacher','Racó docent','Rincón docente'],['help','Què és i com s’utilitza','Qué es y cómo se usa'],
 ['step1','1 · Prepara','1 · Prepara'],['step2','2 · Revisa i adapta','2 · Revisa y adapta'],['step3','3 · Practica','3 · Practica'],
 ['create','Crea una activitat','Crea una actividad'],['createLead','Tria un exemple del banc o posa el teu propi contingut.','Elige un ejemplo del banco o escribe tu propio contenido.'],
@@ -87,7 +96,7 @@ const bilingual=(k,va,es)=>{ui.va[k]=va;ui.es[k]=es};
 ['privacy','Sense comptes, anuncis ni historial. Les activitats i respostes no s’envien ni es desen. No hi introduïsques dades personals.','Sin cuentas, anuncios ni historial. Las actividades y respuestas no se envían ni se guardan. No introduzcas datos personales.'],
 ['limits','Eina didàctica, no diagnòstica. L’àudio és opcional i només usa veus locals compatibles del dispositiu.','Herramienta didáctica, no diagnóstica. El audio es opcional y solo usa voces locales compatibles del dispositivo.'],
 ['saved','Activitat actualitzada.','Actividad actualizada.'],['loadFirst','Carrega un exemple o escriu el contingut abans de generar.','Carga un ejemplo o escribe el contenido antes de generar.'],['missing','Revisa el format del contingut.','Revisa el formato del contenido.'],['tooMany','El màxim és de 16 ítems per activitat.','El máximo es de 16 ítems por actividad.'],
-['next','Següent','Siguiente'],['prev','Anterior','Anterior'],['check','Comprova','Comprobar'],['listen','Escolta','Escuchar'],['listenText','Escolta el text','Escuchar el texto'],['noVoice','No hi ha una veu local compatible. El docent pot llegir el text en veu alta.','No hay una voz local compatible. El docente puede leer el texto en voz alta.'],
+['next','Següent','Siguiente'],['prev','Anterior','Anterior'],['check','Comprova','Comprobar'],['listen','Escolta','Escuchar'],['listenText','Escolta el text','Escuchar el texto'],['noVoice','Este navegador no té una veu local compatible amb el valencià. El docent pot llegir el text en veu alta.','Este navegador no tiene una voz local compatible con el castellano. El docente puede leer el texto en voz alta.'],
 ['voiceFail','No s’ha pogut reproduir. Usa la lectura del docent.','No se ha podido reproducir. Usa la lectura del docente.'],['showModel','Mostra el model','Mostrar el modelo'],['showTeacher','Mostra el text al docent','Mostrar el texto al docente'],['hide','Amaga','Ocultar'],['write','Escriu la teua resposta','Escribe tu respuesta'],['submitOral','Marca com a feta','Marcar como hecha'],
 ['empty','Escriu una resposta o tria una opció.','Escribe una respuesta o elige una opción.'],['correct','Correcte.','Correcto.'],['case','Revisa les majúscules.','Revisa las mayúsculas.'],['accents','Revisa els accents o la dièresi.','Revisa las tildes o la diéresis.'],['punct','Revisa la puntuació o l’apòstrof.','Revisa la puntuación o el apóstrofo.'],['review','Compara la resposta amb el model.','Compara la respuesta con el modelo.'],['model','Model','Modelo'],['done','Activitat acabada','Actividad terminada'],['doneCorrect','Ítems correctes dels corregits','Ítems correctos de los corregidos'],['doneOpen','Ítems de revisió amb el docent','Ítems de revisión con el docente'],
 ['openReview','Resposta oberta: revisa-la amb la pauta o amb el docent.','Respuesta abierta: revísala con la pauta o con el docente.'],
@@ -311,7 +320,8 @@ function switchView(name){
  document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.view===name)));
  if(name==='practice')renderPractice();
 }
-function stopAudio(){audioToken++;if('speechSynthesis' in window)speechSynthesis.cancel()}
+let audioStatus=null, audioTimer=null;
+function stopAudio(){audioToken++;clearTimeout(audioTimer);if(audioStatus)audioStatus.textContent='';audioStatus=null;if('speechSynthesis' in window)speechSynthesis.cancel()}
 function localVoice(){
  if(!('speechSynthesis' in window))return null;
  const exp=lang==='va'?/^(ca|valencia)(-|_|$)/i:/^es(-|_|$)/i;
@@ -319,9 +329,19 @@ function localVoice(){
  return (lang==='va'?v.find(x=>/valenc/i.test(x.name+' '+x.lang)):v.find(x=>/[-_]ES$/i.test(x.lang)))||v[0]||null;
 }
 function listen(s,status){
+ stopAudio();audioStatus=status;
  const v=localVoice();if(!v){status.textContent=t('noVoice');return}
- stopAudio();const now=audioToken,u=new SpeechSynthesisUtterance(s);u.voice=v;u.lang=v.lang;u.rate=.8;
- u.onerror=e=>{if(now===audioToken&&!['canceled','interrupted'].includes(e.error))status.textContent=t('voiceFail')};speechSynthesis.speak(u);
+ const now=audioToken;
+ const fail=()=>{if(now===audioToken){stopAudio();status.textContent=t('voiceFail');audioStatus=status}};
+ try {
+  const u=new SpeechSynthesisUtterance(s);u.voice=v;u.lang=v.lang;u.rate=.8;
+  status.textContent=t('audioLoading');
+  u.onstart=()=>{if(now===audioToken){clearTimeout(audioTimer);status.textContent=t('audioPlaying')}};
+  u.onend=()=>{if(now===audioToken){clearTimeout(audioTimer);status.textContent='';audioStatus=null}};
+  u.onerror=fail;
+  audioTimer=setTimeout(fail,4000);
+  speechSynthesis.resume();speechSynthesis.speak(u);
+ } catch {fail()}
 }
 function resetPractice(){step=0;results=[];stopAudio();if(view==='practice')renderPractice();}
 function responseLabel(k){return t({written:'written',choose:'choose',oral:'oral'}[k])}
@@ -333,10 +353,11 @@ function renderPractice(){
  const progress=node('p',''+(step+1)+' / '+a.items.length,'progress');progress.setAttribute('aria-label',bi('Ítem','Ítem')+' '+progress.textContent);target.append(progress);
  if(projection)target.append(button(t('exitProjection'),()=>{projection=false;renderPractice()}));
  if(use.has('steps'))target.append(node('p',t('guidePrompt'),'muted'));
- const audioMsg=node('p','','status muted');audioMsg.setAttribute('role','status');
+ const audioMsg=node('p','','status muted audio-status');audioMsg.setAttribute('role','status');
  if(a.passages){
   const passage=node('p',a.passages,'sourceBlock');target.append(passage);
-  target.append(button(t('listenText'),()=>listen(a.passages,audioMsg)));
+  const passageStatus=node('p','','status muted audio-status');passageStatus.setAttribute('role','status');
+  target.append(button(t('listenText'),()=>listen(a.passages,passageStatus)),passageStatus);
  }
  if(!use.has('focus')&&a.mode!=='dict'&&a.items.length>1){
   const d=node('details','','tip');d.append(node('summary',bi('Veure totes les consignes','Ver todas las consignas')));const ol=node('ol');for(const it of a.items)ol.append(node('li',it.prompt));d.append(ol);target.append(d);
@@ -350,7 +371,7 @@ function renderPractice(){
  if(item.speech)audio.append(button(t('listen'),()=>listen(item.speech,audioMsg)));
  if(a.mode==='dict'){const text=node('p',item.answer,'sourceBlock');text.hidden=true;audio.append(button(t('showTeacher'),e=>{text.hidden=!text.hidden;e.currentTarget.textContent=t(text.hidden?'showTeacher':'hide')}));form.append(audio,text);}
  else if(item.speech)form.append(audio);
- if(a.passages||item.speech)form.append(audioMsg);
+ if(item.speech)form.append(audioMsg);
  if(adapted&&a.response.includes('choose')&&!item.options.length)form.append(node('p',t('noOptions'),'muted'));
  const controls=node('div'),responseArea=node('div');const feedback=node('p','','status hidden-feedback');feedback.setAttribute('role','status');
  if(available.length>1){const f=node('fieldset');f.append(node('legend',t('responseMode')));const ch=node('div','','chips');
